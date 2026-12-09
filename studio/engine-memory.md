@@ -68,6 +68,6 @@ Keep under 120 lines; `scripts/check-memory.py` flags `active` rules older than 
   Paired with uploaded real location reference photographs in `R0`/`R3`, `flux_3_image` and `seedream_5_5` eliminate postcard HDR sheen and hold authentic unretouched 35mm documentary color science on live-action scenes.
   Evidence: `.agents/skills/higgsfield-cli/references/model-selection.md`
 
-- [ENG-11] model=kling3_0 | helpful=2 | harmful=2 | verified=2026-11-22 | status=active
-  `kling3_0 --mode pro --sound off` (`~1.75 cr./s`) works well for short (`3–6s`) stylized 2D/3D/animal action, silent acting under off-screen VO, and reaction cutaways (direct natural closed-mouth expressions so mouths do not flap accidentally), but drifts past `8s` (warped paws/hands, crawling backgrounds, ear morphs) and should not be used for visible on-camera speaking faces where audio-driven lip-sync (`intone` / Lipsync Studio / native-speech models) is needed.
-  Evidence: `.agents/skills/higgsfield-cli/references/model-selection.md`
+- [ENG-11] model=kling3_0 | helpful=3 | harmful=2 | verified=2026-12-09 | status=active
+  `kling3_0 --mode pro --sound off` (`~1.75 cr./s`) works well for short (`3–6s`) stylized 2D/3D/animal action, silent acting under off-screen VO, and reaction cutaways (direct natural closed-mouth expressions so mouths do not flap accidentally), but drifts past `8s` (warped paws/hands, crawling backgrounds, ear morphs) and should not be used for visible on-camera speaking faces where audio-driven lip-sync (`intone` / Lipsync Studio / native-speech models) is needed. Strongest on live-action body shots without a face (steps, hands, a figure from behind): the Director singled out their weight and plasticity.
+  Evidence: `.agents/skills/higgsfield-cli/references/model-selection.md`, private live-action campaign (2026-12)

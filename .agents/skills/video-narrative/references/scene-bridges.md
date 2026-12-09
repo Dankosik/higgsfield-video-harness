@@ -23,7 +23,7 @@ footage and time, planned in `R1B`.
 | --- | --- | --- |
 | **Place** | Where are we now? | Exterior or wide of the new location |
 | **Cause** | Why does the next thing happen? | Insert: a phone lights up, a kettle boils over |
-| **Action** | What does the character do? | Medium or following shot in real time |
+| **Action** | What does the character do? | Medium or following shot in real time; feet, hands, or back when the body tells it better ([Body-led shots](../../video-direction/SKILL.md#core-direction-laws)) |
 | **Reaction** | What does it mean to them? | Held close-up after the event |
 | **Exit** | How do we leave? | Someone goes out of frame, a door shuts, a train departs |
 
