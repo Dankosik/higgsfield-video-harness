@@ -15,8 +15,8 @@
   `Unlimited` (`0 cr.`)** (never trust promo badges alone; excluded on MCP/CLI,
   Canvas, and Supercomputer), pause only for manual Director login/CAPTCHA, and
   ingest via `hf_guard.py upload`. Route non-Unlimited visuals (e.g., video when
-  Web Unlimited video is inactive) straight to economy native CLI or `Sub-0.5s
-  2K Still Montage` without empty browser loops; reserve paid CLI (`hf_guard.py
+  Web Unlimited video is inactive) straight to economy native CLI (or `Sub-0.5s
+  2K Still Montage` for zero-actor openings) without empty browser loops; reserve paid CLI (`hf_guard.py
   run`) for non-Unlimited items (audio, inactive-rotation models) or explicit
   Director speed requests. Always prove meaning before story, story before
   pixels, Lookbook `A / B / C` before scenes, stills and a 0-video-credit Still
@@ -85,12 +85,12 @@ first; each skill links its deep `references/`):
 - Subagents, parallel workers, Visual Critic, or retry/timeout recovery → [Delegation](docs/delegation.md).
 - Meaning-only alignment or resolving a taste fork → [Grilling](docs/grilling.md).
 - Commercial craft vocabulary (`swap test`, `mute test`, `Narrative Lock`, `Continuity Lock`, `test-take check`) → [Ad Craft Glossary](docs/ad-craft-glossary.md).
-- Narrative architecture (`Narrative Lock`, `BUT/THEREFORE` causality, per-shot `Narrative job` / Deletion Test, `0.1s` instant-read, `2+2` subtext, Blind Viewer Read, non-commercial arcs) → [`video-narrative`](.agents/skills/video-narrative/SKILL.md).
+- Narrative architecture (`Narrative Lock`, `BUT/THEREFORE` causality, scene planning and bridges, pace, per-shot `Narrative job` / Deletion Test, `0.1s` instant-read, `2+2` subtext, Blind Viewer Read, non-commercial arcs) → [`video-narrative`](.agents/skills/video-narrative/SKILL.md).
 - Models, `0 cr.` Web Unlimited, live CLI/CEL gotchas, `hf_guard.py`, or `R4 → R5` mastering/upscaling → [`higgsfield-cli`](.agents/skills/higgsfield-cli/SKILL.md).
 - Prompt engineering, optics, camera control/rigs/speedramps, motion design, abstract/zero-actor spots, `3D Jutsu`, dialogue/audio, anti-IP, or prompt repairs → [`video-direction`](.agents/skills/video-direction/SKILL.md).
 - Cross-shot characters/expressions, locations/buildings/props, Asset Bibles, ref budgets, Soul ID, Motion Control, or Intone → [`video-consistency`](.agents/skills/video-consistency/SKILL.md).
 - `qa_media.py` probes, `1:1` crop strips, batch audits, lookbook grids, or pre-Dailies Visual Critic rubric → [`video-qa`](.agents/skills/video-qa/SKILL.md).
-- `R3` still animatics, `Sub-0.5s` still montages, VO timing, FPS-locked FFmpeg mastering, `-14 LUFS`, `LUT`/`GRAIN` finishing, post-LUT `ProRes 4444` overlays, stems, or `Supercomputer / AI Motion Design` vs. local Remotion boundary → [`video-assembly`](.agents/skills/video-assembly/SKILL.md).
+- Cutting, scene transitions, sound design, voices, `R3` still animatics, `Sub-0.5s` still montages, VO timing, FPS-locked FFmpeg mastering, `-14 LUFS`, `LUT`/`GRAIN` finishing, post-LUT `ProRes 4444` overlays, stems, or `Supercomputer / AI Motion Design` vs. local Remotion boundary → [`video-assembly`](.agents/skills/video-assembly/SKILL.md).
 - User-invoked & commercial skills → [`.agents/skills`](.agents/skills): user-invoked `idea-refine`, `grilling`, `studio-retro`; commercial `ad-references`, `ad-concepts`, `ad-script`, `ad-storyboard`.
 - Editing `AGENTS.md`, docs, roles, or skills → [Writing For Agents](docs/writing-for-agents.md).
 - Commands, flags, and schemas → inspect `make help`, `scripts/<tool> --help`, and `campaigns/example-product-spot/`; run `make check` before finishing harness edits.

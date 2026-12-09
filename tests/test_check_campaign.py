@@ -1346,5 +1346,93 @@ class TestCheckCampaign(unittest.TestCase):
             self.assertIn("no 'video' defined", errs_br, msg=data_br)
 
 
+class TestScenesAndPace(unittest.TestCase):
+    """Scene bridges, natural speed, and watchable pace for multi-scene films."""
+
+    def _errors(self, mutate, *, prompt: str | None = None) -> str:
+        with tempfile.TemporaryDirectory() as tmp:
+            camp = _copy_campaign_fixture(Path(tmp))
+            path = camp / "shotlist.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            base = data["shots"][0]
+            data["shots"] = [
+                {
+                    "id": f"s{i:02d}",
+                    "title": base["title"],
+                    "duration_s": 3,
+                    "scene": "roof" if i <= 6 else "bank",
+                }
+                for i in range(1, 13)
+            ]
+            data["shots"][6]["bridge"] = {
+                "via": "establishing",
+                "note": "He watches the bank from across the street.",
+                "sound_lead_s": 1.2,
+            }
+            mutate(data)
+            data["target_duration_s"] = sum(s["duration_s"] for s in data["shots"])
+            path.write_text(json.dumps(data), encoding="utf-8")
+            if prompt is not None:
+                (camp / "prompts" / "sfx_x.txt").write_text(prompt, encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT), str(camp), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            hits = ("scene", "bridge", "pacing", "average shot", "natural speed", "decorative")
+            return "\n".join(e for e in json.loads(proc.stdout)["errors"] if any(h in e for h in hits))
+
+    def test_planned_film_passes(self) -> None:
+        self.assertEqual(self._errors(lambda d: None), "")
+
+    def test_scene_change_without_bridge_fails(self) -> None:
+        self.assertIn("without a 'bridge'", self._errors(lambda d: d["shots"][6].pop("bridge")))
+
+    def test_long_film_without_scenes_fails(self) -> None:
+        def strip(d: dict) -> None:
+            for s in d["shots"]:
+                s.pop("scene")
+                s.pop("bridge", None)
+
+        self.assertIn("need a 'scene'", self._errors(strip))
+
+        def exempt(d: dict) -> None:
+            strip(d)
+            d["production_track"] = "performance_ads"
+
+        self.assertEqual(self._errors(exempt), "")
+
+    def test_rushed_pace_fails_unless_director_approved(self) -> None:
+        def rush(d: dict) -> None:
+            for s in d["shots"]:
+                s["duration_s"] = 1.8
+
+        self.assertIn("average shot 1.80s", self._errors(rush))
+
+        def kinetic(ref: str):
+            def apply(d: dict) -> None:
+                rush(d)
+                d.update(pacing="kinetic", pacing_approved_by=ref)
+            return apply
+
+        self.assertIn("pacing_approved_by", self._errors(kinetic("TL-99")))
+        self.assertEqual(self._errors(kinetic("TL-01")), "")
+
+    def test_speed_up_and_decorative_transitions_fail(self) -> None:
+        self.assertIn(
+            "natural speed", self._errors(lambda d: d["shots"][2].update(edit={"speed": 1.6}))
+        )
+        self.assertIn(
+            "decorative", self._errors(lambda d: d["shots"][6].update(transition_in="whip pan"))
+        )
+        self.assertIn("sfx_x.txt", self._errors(lambda d: None, prompt="Fast whoosh between scenes"))
+        self.assertEqual(self._errors(lambda d: None, prompt="Street ambience, no transition whoosh"), "")
+        self.assertEqual(self._errors(lambda d: None, prompt="A bus whooshes past the bank"), "")
+
+    def test_bad_bridge_fields_fail(self) -> None:
+        out = self._errors(lambda d: d["shots"][6].update(bridge={"via": "wipe", "note": ""}))
+        self.assertIn("invalid via", out)
+        self.assertIn("'note'", out)
+
+
 if __name__ == "__main__":
     unittest.main()

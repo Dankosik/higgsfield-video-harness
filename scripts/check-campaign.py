@@ -61,6 +61,39 @@ NARRATIVE_LOCK_FIELDS = (
     "subtext_2_plus_2",
     "primary_misread_risk",
 )
+# Scene bridges & narrative pace (video-narrative/references/scene-bridges.md)
+VALID_BRIDGES = frozenset(
+    {
+        "establishing",
+        "cause",
+        "reaction",
+        "match_action",
+        "match_cut",
+        "sound_lead",
+        "fade_black",
+        "screen_reveal",
+    }
+)
+VALID_PACING = frozenset({"cinematic", "kinetic"})
+SCENE_EXEMPT_TRACKS = frozenset(
+    {"hybrid_motion_launch", "performance_ads", "youtube_and_clipping"}
+)
+SCENE_REQUIRED_SHOTS = 12
+SCENE_REQUIRED_SECONDS = 45.0
+MIN_CINEMATIC_AVG_SHOT_S = 2.5
+DECORATIVE_TRANSITION_RE = re.compile(
+    r"whoosh|swoosh|whip[\s-]?pan|flash[\s-]?(?:cut|frame|transition)"
+    r"|white flash|glitch transition|\bwipe\b|вжух",
+    re.IGNORECASE,
+)
+# In prompts a whip pan or a passing whoosh can be a real in-shot event, so match transition use only.
+TRANSITION_SOUND_RE = re.compile(
+    r"(?:whoosh|swoosh|вжух)[^.\n]{0,40}(?:transition|between (?:scenes|shots)|\bcuts?\b|склейк|переход)"
+    r"|(?:transition|переход)[^.\n]{0,40}(?:whoosh|swoosh|вжух)",
+    re.IGNORECASE,
+)
+TRANSITION_NEGATION_RE = re.compile(r"\b(?:no|not|never|without|zero|avoid|нет|без|никаких)\b[^.;]*$", re.IGNORECASE)
+TASTE_REF_RE = re.compile(r"^TL-\d+$")
 VALID_CS4_MODES = frozenset({"t2v", "omni_reference", "video_edit", "video_extension"})
 VALID_CS35_CAMERA_STYLES = frozenset(
     {
@@ -198,6 +231,130 @@ def _validate_taste_log(
         "active_present": active_present,
         "active_fresh": active_fresh,
     }
+
+
+def _has_decorative_transition(
+    text: str, pattern: re.Pattern[str] = DECORATIVE_TRANSITION_RE
+) -> bool:
+    """True when text asks for a decorative transition (negated mentions are fine)."""
+    return any(
+        not TRANSITION_NEGATION_RE.search(text[: m.start()])
+        for m in pattern.finditer(text)
+    )
+
+
+def _validate_scenes_and_pace(
+    data: dict[str, Any], campaign_dir: Path, errors: list[str]
+) -> None:
+    """Multi-scene films declare scenes, bridge every scene change, and keep a watchable pace."""
+    shots = [s for s in data.get("shots") or [] if isinstance(s, dict)]
+    pacing = data.get("pacing", "cinematic")
+    if not isinstance(pacing, str) or pacing not in VALID_PACING:
+        errors.append(
+            f"shotlist.json: invalid pacing {pacing!r} (expected one of {sorted(VALID_PACING)})"
+        )
+        pacing = "cinematic"
+    if pacing == "kinetic":
+        ref = data.get("pacing_approved_by")
+        log = campaign_dir / "taste-log.md"
+        known = log.read_text(encoding="utf-8", errors="ignore") if log.is_file() else ""
+        if (
+            not isinstance(ref, str)
+            or not TASTE_REF_RE.match(ref)
+            or not re.search(rf"^### {ref}\b", known, re.MULTILINE)
+        ):
+            errors.append(
+                "shotlist.json: pacing 'kinetic' needs pacing_approved_by: \"TL-NN\" naming the "
+                "taste-log.md entry where the Director asked for a fast montage"
+            )
+
+    scenes = [s.get("scene") for s in shots]
+    for shot in shots:
+        scene = shot.get("scene")
+        if scene is not None and (not isinstance(scene, str) or not scene.strip()):
+            errors.append(f"shotlist.json (shot {shot.get('id')}.scene): must be a non-empty string")
+            return
+    declared = [s for s in scenes if s is not None]
+    durations = [
+        float(s["duration_s"])
+        for s in shots
+        if isinstance(s.get("duration_s"), (int, float)) and not isinstance(s.get("duration_s"), bool)
+    ]
+    total = sum(durations)
+    long_film = len(shots) >= SCENE_REQUIRED_SHOTS or total >= SCENE_REQUIRED_SECONDS
+    exempt = data.get("production_track") in SCENE_EXEMPT_TRACKS
+    if declared and len(declared) != len(shots):
+        missing = [str(s.get("id")) for s in shots if s.get("scene") is None]
+        errors.append(f"shotlist.json: shots missing 'scene' while others declare it: {', '.join(missing)}")
+    elif not declared and long_film and not exempt:
+        errors.append(
+            f"shotlist.json: {len(shots)} shots / {total:g}s need a 'scene' on every shot and a 'bridge' "
+            "at each scene change (see video-narrative/references/scene-bridges.md)"
+        )
+
+    prev: Any = None
+    for idx, shot in enumerate(shots):
+        sid, scene, bridge = shot.get("id"), shot.get("scene"), shot.get("bridge")
+        if bridge is None:
+            if idx and scene is not None and prev is not None and scene != prev:
+                errors.append(
+                    f"shotlist.json (shot {sid}): scene changes '{prev}' -> '{scene}' without a 'bridge'; "
+                    "say what carries the viewer across and add the missing shot or sound if nothing does"
+                )
+        elif not isinstance(bridge, dict):
+            errors.append(f"shotlist.json (shot {sid}.bridge): must be a JSON object")
+        else:
+            via, note, lead = bridge.get("via"), bridge.get("note"), bridge.get("sound_lead_s")
+            if not isinstance(via, str) or via not in VALID_BRIDGES:
+                errors.append(
+                    f"shotlist.json (shot {sid}.bridge): invalid via {via!r} "
+                    f"(expected one of {sorted(VALID_BRIDGES)})"
+                )
+            if not isinstance(note, str) or not note.strip() or _CHECK_BRIEF.is_placeholder(note):
+                errors.append(f"shotlist.json (shot {sid}.bridge): missing or placeholder 'note'")
+            if lead is not None and (
+                isinstance(lead, bool) or not isinstance(lead, (int, float)) or not 0 <= lead <= 4
+            ):
+                errors.append(f"shotlist.json (shot {sid}.bridge.sound_lead_s): must be in [0, 4]")
+            elif via == "sound_lead" and not lead:
+                errors.append(f"shotlist.json (shot {sid}.bridge): via 'sound_lead' needs sound_lead_s > 0")
+        prev = scene
+
+    if pacing == "kinetic" or exempt or not (long_film or len(set(declared)) > 1):
+        return
+    if len(shots) > 1 and len(durations) == len(shots):
+        avg = total / len(shots)
+        if avg < MIN_CINEMATIC_AVG_SHOT_S:
+            errors.append(
+                f"shotlist.json: average shot {avg:.2f}s is below {MIN_CINEMATIC_AVG_SHOT_S:g}s, too rushed to "
+                "follow; hold shots at natural speed and lengthen the film or cut a story beat"
+            )
+    for shot in shots:
+        edit = shot.get("edit")
+        speed = edit.get("speed") if isinstance(edit, dict) else None
+        if speed is not None and speed != 1:
+            errors.append(
+                f"shotlist.json (shot {shot.get('id')}.edit.speed): footage plays at natural speed (1); "
+                "lengthen the cut instead"
+            )
+        bridge = shot.get("bridge")
+        for field, text in (
+            ("transition_in", shot.get("transition_in")),
+            ("bridge.note", bridge.get("note") if isinstance(bridge, dict) else None),
+        ):
+            if isinstance(text, str) and _has_decorative_transition(text):
+                errors.append(
+                    f"shotlist.json (shot {shot.get('id')}.{field}): decorative transition; connect scenes "
+                    "with a real shot, action, or sound"
+                )
+    prompts = campaign_dir / "prompts"
+    for pf in sorted(prompts.rglob("*.txt")) if prompts.is_dir() else []:
+        text = pf.read_text(encoding="utf-8", errors="ignore")
+        if _has_decorative_transition(text, TRANSITION_SOUND_RE):
+            errors.append(
+                f"{pf.relative_to(campaign_dir)}: asks for a decorative transition; use a motivated cut "
+                "and the next scene's own sound"
+            )
 
 
 def _validate_shotlist(
@@ -1266,6 +1423,8 @@ def _validate_shotlist(
                     f"shotlist.json (shot {sid}.video): single-shot I2V duration ({shot_dur_num:g}s > 8s) on '{vm}' "
                     "compounds hand/face/object morphing and stalls pacing; split into 3-6s beats, add reaction/cutaway coverage, or use 4K punch-in / multi-shot"
                 )
+
+    _validate_scenes_and_pace(data, campaign_dir, errors)
 
     # Duration check against target_duration_s (±0.5s)
     target_dur = data.get("target_duration_s")
