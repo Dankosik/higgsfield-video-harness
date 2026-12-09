@@ -16,7 +16,7 @@ Keep under 120 lines; `scripts/check-memory.py` flags `active` rules older than 
 
 - [ENG-03] model=gpt_image_2_6 | helpful=1 | harmful=2 | verified=2026-12-09 | status=active
   Tends toward smoothed, painterly/illustrated skin and interior surfaces with heavy orange-vs-blue contrast on residential interiors; avoid for photorealistic scenes. Exception: the Director picked its portrait of a real person as the closest likeness in a 4-engine side-by-side, so include it when casting from real photos.
-  Evidence: `.agents/skills/higgsfield-cli/references/model-selection.md`, `2026-12-09-birthday-heist#TL-03`
+  Evidence: `.agents/skills/higgsfield-cli/references/model-selection.md`, private live-action campaign (2026-12)
 
 - [ENG-04] model=wan3_0 | helpful=4 | harmful=0 | verified=2026-11-20 | status=active
   Native `1920x1080` renders hold clean facial and fabric temporal stability without upscaler shimmer at economy CLI fallback pricing; pairs cleanly with `cinematic_studio_video_4_0` after per-shot color matching and shared `grain=2.0`.
@@ -35,16 +35,16 @@ Keep under 120 lines; `scripts/check-memory.py` flags `active` rules older than 
   Evidence: `.agents/skills/higgsfield-cli/references/model-selection.md`, `.agents/skills/higgsfield-cli/references/live-workflows.md`
 
 - [ENG-14] model=kling4_0 | helpful=3 | harmful=3 | verified=2026-12-09 | status=active
-  At `1080p` (`3.75 cr./s`) with face references it holds real-person likeness across turns and speaks a Russian line on-lip when the prompt gives it as `<Speaker> says in Russian: <line>` plus `No subtitles, no captions`. Inspect every clip for changing timer digits, gibberish signs and badges, and right-hand-drive cars: state `left-hand drive`, and keep displays and signs out of frame or replace them in post.
-  Evidence: `2026-12-09-birthday-heist` clips `s12e`, `s16a`, `s16b`, `s19`
+  At `1080p` (`3.75 cr./s`) with face references it holds real-person likeness across turns and speaks a non-English line on-lip when the prompt gives it as `<Speaker> says in <language>: <line>` plus `No subtitles, no captions`. Inspect every clip for changing digits on displays, gibberish signs, and right-hand-drive cars: state `left-hand drive`, and keep displays and signs out of frame or replace them in post.
+  Evidence: private live-action campaign (2026-12)
 
 - [ENG-15] model=mirelo_text_to_audio | helpful=3 | harmful=1 | verified=2026-12-09 | status=active
-  Usable film foley and ambience at about `0.26 cr./s`; request one sound per file with `no voices, no music`. Delicate sounds (candles, cloth, a catch) arrive at `-45` to `-63 dB` mean, so set each level individually. Files named `.wav` may contain mp3 data; decode through FFmpeg.
-  Evidence: `2026-12-09-birthday-heist` (`36` effects and ambiences)
+  Usable film foley and ambience at about `0.26 cr./s`; request one sound per file with `no voices, no music`. Delicate sounds (cloth, small props) arrive at `-45` to `-63 dB` mean, so set each level individually. Files named `.wav` may contain mp3 data; decode through FFmpeg.
+  Evidence: private live-action campaign (2026-12), `36` effects and ambiences
 
 - [ENG-16] model=elevenlabs_music_v2_5 | helpful=1 | harmful=0 | verified=2026-12-09 | status=active
   Returns instrumental cues within `0.1s` of the requested `--duration`, so a cue directed to `end abruptly` can be placed backwards from a story event. `4.36 cr.` per `30s`.
-  Evidence: `2026-12-09-birthday-heist` (`4` score cues)
+  Evidence: private live-action campaign (2026-12), `4` score cues
 
 ## Channels & Finishing Pipelines
 

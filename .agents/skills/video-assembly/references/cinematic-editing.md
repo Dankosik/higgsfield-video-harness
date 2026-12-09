@@ -11,7 +11,7 @@ clip. Story-side planning (scenes, bridges, pace) lives in
 - **Reserve for a Director-requested kinetic style:** whip pans, zoom punches,
   white flashes, shape wipes, glitches, speed ramps, and transition whooshes.
 - **Fades to black** mark chapters only (two or three in a four-minute film).
-- **One authored effect** may be the film's signature (a pull-out from a monitor).
+- **One authored effect** may be the film's signature (a single custom-composited shot).
   Render that single shot separately and return it as `edit.source_clip`; the
   film itself still assembles through `scripts/assemble.sh`. If a feature is
   missing there, extend `assemble.sh` with a test: a private full-film renderer
@@ -24,9 +24,9 @@ Plan sound with the script, as half of the film.
 1. **Places.** Every location has its own ambience bed. Start the next one
    `0.8–1.5s` **before** its picture and let the old one trail `0.3–0.8s`.
 2. **Off-screen life.** What left the frame keeps sounding from where it went:
-   the alarm muffled outside, sirens approaching before the cars appear.
+   music muffled behind a closed door, a train approaching before it appears.
 3. **Synced effects.** Find the frame of contact in the clip and place the
-   sound's attack on it (pin, keys, door, blast). Sample the clip at `6 fps` or
+   sound's attack on it (a door, a cup set down, a footstep). Sample the clip at `6 fps` or
    more; a guess from the prompt text is usually wrong.
 4. **Score.** Separate cues per act, each starting and ending on a story event.
    Align a cue that ends hard to the event itself. Leave stretches with no music.

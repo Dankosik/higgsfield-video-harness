@@ -21,11 +21,11 @@ footage and time, planned in `R1B`.
 
 | Coverage role | Question it answers | Typical shot |
 | --- | --- | --- |
-| **Place** | Where are we now? | Exterior or wide; a building at night with one lit window |
-| **Cause** | Why does the next thing happen? | Insert: the last bundle lifts off a pressure plate, the light turns red |
+| **Place** | Where are we now? | Exterior or wide of the new location |
+| **Cause** | Why does the next thing happen? | Insert: a phone lights up, a kettle boils over |
 | **Action** | What does the character do? | Medium or following shot in real time |
 | **Reaction** | What does it mean to them? | Held close-up after the event |
-| **Exit** | How do we leave? | Someone goes out of frame, a door shuts, tail lights recede |
+| **Exit** | How do we leave? | Someone goes out of frame, a door shuts, a train departs |
 
    Place, cause, and reaction are the ones most often missing. Adjacent shots may
    share a role; a scene that lacks one says why in the storyboard.
@@ -33,10 +33,10 @@ footage and time, planned in `R1B`.
    the new scene in `shotlist.json`:
 
 ```json
-"scene": "bank",
+"scene": "station",
 "bridge": {
   "via": "establishing",
-  "note": "He watches the bank from across the street; a bus passes and he starts walking.",
+  "note": "She checks the clock across the square, then walks toward the entrance.",
   "sound_lead_s": 1.2
 }
 ```
@@ -44,7 +44,7 @@ footage and time, planned in `R1B`.
 | `via` | What carries the viewer across |
 | --- | --- |
 | `establishing` | The new place is shown before the action in it |
-| `cause` | The last shot triggers the next scene (alarm light -> running) |
+| `cause` | The last shot triggers the next scene (phone rings -> she leaves the flat) |
 | `reaction` | A face looks, decides, or understands; the next scene is what it led to |
 | `match_action` | One movement or direction continues across the cut |
 | `match_cut` | Same shape, object, or gesture in both frames |
@@ -60,7 +60,7 @@ The Deletion Test removes shots that add nothing. A shot that tells the viewer
 **where we are, why this happens, or how someone takes it** has a delta, even
 when nobody does anything spectacular: declare it as `setup`, `breath`, or
 `turn`. A walk earns its place when it establishes geography or intent (toward
-the vault door); it is filler when the viewer already knows both.
+the platform); it is filler when the viewer already knows both.
 
 ## 4. Time
 
