@@ -1360,13 +1360,13 @@ class TestScenesAndPace(unittest.TestCase):
                     "id": f"s{i:02d}",
                     "title": base["title"],
                     "duration_s": 3,
-                    "scene": "roof" if i <= 6 else "bank",
+                    "scene": "home" if i <= 6 else "station",
                 }
                 for i in range(1, 13)
             ]
             data["shots"][6]["bridge"] = {
                 "via": "establishing",
-                "note": "He watches the bank from across the street.",
+                "note": "She checks the clock across the square.",
                 "sound_lead_s": 1.2,
             }
             mutate(data)
@@ -1426,7 +1426,7 @@ class TestScenesAndPace(unittest.TestCase):
         )
         self.assertIn("sfx_x.txt", self._errors(lambda d: None, prompt="Fast whoosh between scenes"))
         self.assertEqual(self._errors(lambda d: None, prompt="Street ambience, no transition whoosh"), "")
-        self.assertEqual(self._errors(lambda d: None, prompt="A bus whooshes past the bank"), "")
+        self.assertEqual(self._errors(lambda d: None, prompt="A train whooshes past the platform"), "")
 
     def test_bad_bridge_fields_fail(self) -> None:
         out = self._errors(lambda d: d["shots"][6].update(bridge={"via": "wipe", "note": ""}))
