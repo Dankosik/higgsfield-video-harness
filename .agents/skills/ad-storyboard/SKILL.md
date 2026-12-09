@@ -26,7 +26,7 @@ description: Storyboard a commercial script into a continuity-locked shot list f
 
 5. **Run a cut-by-cut continuity audit and repair breaks.** Walk every adjacent seam (`S01 -> S02`, `S02 -> S03`, ...):
    - Sum shot durations explicitly (`S01 + S02 + ... = target`) with contiguous timestamps matching the exact target runtime, and verify spoken lines fit inside their spanning shot durations.
-   - **Audit every seam and run the Deletion test:** audit every seam against the **Continuity lock** (product state/label, key light side, cast/wardrobe, active hand, screen direction, **180-degree axis**), **30-degree rule**, and `End frame -> Start frame` physical handoff, and run [`video-narrative`](../video-narrative/SKILL.md)'s **Deletion test** on every shot (cut any zero-delta filler shot whose removal leaves the **Causal spine** and turn intact).
+   - **Audit every seam and run the Deletion test:** audit every seam against the **Continuity lock** (product state/label, key light side, cast/wardrobe, active hand, screen direction, **180-degree axis**), **30-degree rule**, and `End frame -> Start frame` physical handoff, and run [`video-narrative`](../video-narrative/SKILL.md)'s **Deletion test** on every shot (cut any zero-delta filler shot whose removal leaves the **Causal spine** and turn intact). On a change of place or time, write the scene's `bridge` and confirm place, cause, and reaction are covered ([Scene Bridges](../video-narrative/references/scene-bridges.md)).
    - Confirm product proof and the closing **button** hold long enough to read cleanly (at least 1.5-2.0s on legible packaging or copy, matching the script beat).
    - Repair any failing shot directly in the shot list before finalizing so every seam passes.
 

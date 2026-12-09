@@ -63,6 +63,12 @@ technical or narrative craft:
   `6–10` for a `30s` spot). Even when reusing user-supplied stills, **never
   stretch 5 stills into `11–15s` single-shot I2V clips** — derive complementary
   close-ups, reverse angles, cutaways, or `4K` 2× punch-ins in `R2B`/`R3` first.
+  For any film with scenes, pass the **Scene Bridge Gate** before quoting: list
+  scenes, cover place / cause / reaction, write a `bridge` for every scene change,
+  and derive `target_duration_s` from the real time the story needs
+  ([`video-narrative`](../.agents/skills/video-narrative/SKILL.md)). Draft the
+  sound plan and the dialogue list here too
+  ([`video-assembly`](../.agents/skills/video-assembly/SKILL.md)).
   Commit upfront to:
   1. One **Production Track** (`Live-Action Cinema` vs. `Zero-Actor
      Sculptural/Product` vs. `Abstract / SaaS Motion Hybrid`, aligned with
@@ -162,10 +168,12 @@ technical or narrative craft:
   **Blind Viewer Read** against `Narrative Lock` (`NARRATIVE_DEFECT` filter per
   [`video-narrative`](../.agents/skills/video-narrative/SKILL.md)) on
   `stills_strip.png` + `animatic.mp4` before Dailies 3.
+  Add any missing bridge shot now, while it costs a still, and lock final voices
+  for on-lip lines before `R4` films the mouths.
 - **Dailies 3:** `stills_strip.png` + `animatic.mp4` + `R4A` (or `R4` if zero
   shots carry `test_take_check`) ticket (CTA-verified `0 cr.` Web `Unlimited` if
   active in rotation, `0` video-cr. `still_only` montage plates, and exact CLI
-  quote for non-Unlimited video). Lock approved stills/audio (`status: "LOCKED"`)
+  quote for non-Unlimited video). Ask about pace and scene links by name. Lock approved stills/audio (`status: "LOCKED"`)
   and upload locked stills via `hf_guard.py upload --round R3`.
 - *Done when:* Director locks all required stills and audio after reviewing
   `animatic.mp4`, locked stills are uploaded, and Director approves `R4A`/`R4`

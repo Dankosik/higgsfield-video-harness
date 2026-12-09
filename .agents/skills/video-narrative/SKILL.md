@@ -1,6 +1,6 @@
 ---
 name: video-narrative
-description: "Narrative architecture for commercials, brand films, product launches, shorts, and docs. Use when building a Narrative Lock, auditing BUT/THEREFORE causality, checking 0.1s instant-read semiotics, cutting filler beats, motivating camera/edit choices, or running a Blind Viewer Read."
+description: "Narrative architecture for commercials, brand films, shorts, and docs. Use when building a Narrative Lock, planning scenes and the bridges between them, auditing BUT/THEREFORE causality, setting pace, checking 0.1s instant-read, cutting filler beats, or running a Blind Viewer Read."
 ---
 
 # Video Narrative
@@ -19,6 +19,7 @@ Load only the reference needed for the current task:
 | --- | --- |
 | Runtime-scaled narrative structures (`6s`, `15s`, `20–30s`, `45–90s+`), protagonist modes (object/sensory zero-actor vs. human-POV vs. contrast vs. doc), `BUT / THEREFORE` examples, `2 + 2` pacing & Kuleshov cuts | [`references/narrative-structures.md`](references/narrative-structures.md) |
 | Symptom-to-fix narrative diagnostics (`Primary Misread`, `AND THEN` slideshow, zero-delta filler, `0.1s` silhouette ambiguity, synthetic referent grouping, over-explaining, voice break, melodrama) | [`references/narrative-diagnostics.md`](references/narrative-diagnostics.md) |
+| Any film with `2+` scenes: scene coverage (place, cause, reaction), `scene` / `bridge` fields, natural speed and pace, animatic story check | [`references/scene-bridges.md`](references/scene-bridges.md) |
 
 ## Core Narrative Laws
 
@@ -55,12 +56,18 @@ Load only the reference needed for the current task:
   one-line `delta` (*what shifts in the viewer's understanding by shot end*).
   Apply the **Deletion Test** in `R1B` (`0 cr.`): if deleting shot `S0X` leaves
   the causal chain and emotional turn intact, cut it before generating stills or
-  motion—never shoot transitional walks or duplicate beats that stall momentum.
+  motion. A shot that shows where we are, why something happens, or how a
+  character takes it carries a delta; duplicate beats do not.
   Pair this with the **Shot-Density Law**: keep single-camera AI shots inside
   **`2.5–6.0s`** (`10–18` distinct shots/angles for a `45–60s` Short; `6–10` for
   a `30s` commercial) by adding reaction close-ups, reverse angles, or visual
   proof cutaways—never stretch `4–5` static drawings into `11–15s` talking-head
   loops.
+- **Scene Bridge Law (`R1B`):** A multi-scene film is planned scene by scene, then
+  shot by shot. Every scene change declares a `bridge` (what carries the viewer
+  across), runtime grows to fit the story at natural speed, and gaps are filled
+  with footage and sound. Read [`references/scene-bridges.md`](references/scene-bridges.md)
+  before writing `shotlist.json`.
 - **`0.1s` Instant-Read Semiotics & Referent Cohesion (`R2`–`R3`):** Every
   meaning-bearing object, gesture, and wardrobe cue must read unmistakably in
   `<= 0.1s` on mute and on mobile screens without text labels (canonical
@@ -94,5 +101,5 @@ Load only the reference needed for the current task:
 *Done when:* `Narrative Lock` is fixed with a verified `BUT / THEREFORE` spine
 and explicit `Primary Misread Risk`, every shot passes the Deletion Test with a
 distinct `Narrative job`, key objects pass `0.1s` instant-read and referent
-cohesion before animation, and `R3`/`R4B` Blind Viewer Reads pass with zero
+cohesion before animation, every scene change carries a `bridge`, and `R3`/`R4B` Blind Viewer Reads pass with zero
 unresolved `NARRATIVE_DEFECT`s.

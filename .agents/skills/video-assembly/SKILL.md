@@ -1,6 +1,6 @@
 ---
 name: video-assembly
-description: "FFmpeg assembly, R3 animatics, BPM still montages, VO timing, and R4/R5 mastering. Use when building animatics or sub-0.5s still cuts, checking VO windows, cutting FPS-locked clips, mixing to -14 LUFS, applying LUT/grain, exporting stems, or routing FFmpeg vs. Supercomputer vs. local Remotion/resvg."
+description: "FFmpeg assembly, R3 animatics, BPM still montages, VO timing, and R4/R5 mastering. Use when building animatics or sub-0.5s still cuts, checking VO windows, cutting scenes, planning sound and transitions, mixing to -14 LUFS, applying LUT/grain, exporting stems, or routing FFmpeg vs. Supercomputer vs. Remotion/resvg."
 ---
 
 # Video Assembly
@@ -30,6 +30,15 @@ unbaked `stems/`, and the 3-tier motion-graphics / compositor boundary.
   and spend video credits strictly on long-hold hero climax shots (`>= 2.5–4.0s`).
   Never substitute digital crop-zooms or post `xfade` wipes for real multi-angle
   plates; see [Motion & Abstract Direction](../video-direction/references/motion-and-abstract.md).
+
+## Narrative Cut & Sound
+
+For any film with scenes, read
+[`references/cinematic-editing.md`](references/cinematic-editing.md) before the
+`R3` animatic and again before `R4B`: plain motivated cuts at natural speed, the
+next place heard before it is seen, effects on their frames, voices recorded
+before mouths are filmed. The sub-0.5s montage above serves zero-actor openings
+only.
 
 ## `R4` / `R5` FPS Lock, Partial-Take Harvesting & Re-Encoded Assembly
 

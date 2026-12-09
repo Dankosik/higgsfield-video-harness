@@ -46,7 +46,7 @@ Choose the mode that best carries the `State Shift` in `Narrative Lock`:
   - **Act I (`0–25%`):** Establish **Human Truth** and status quo (`Before`), ending on an observable inciting friction (`BUT`).
   - **Act II (`25–75%`):** Escalate through 2–3 causal attempts/contrasts (`THEREFORE` -> `BUT` -> `THEREFORE`), raising emotional or physical stakes rather than repeating the same beat in prettier locations.
   - **Act III (`75–100%`):** Irreversible **Turn**, observable physical **Payoff** (`After`), and an unhurried **Button** leaving the viewer with `2 + 2` resonance.
-- **Rule:** Every scene must answer *why now?* and flip at least one value charge (`doubt -> clarity`, `isolation -> connection`, `noise -> precision`).
+- **Rule:** Every scene must answer *why now?* and flip at least one value charge (`doubt -> clarity`, `isolation -> connection`, `noise -> precision`), and every change of place or time is planned per [Scene Bridges](scene-bridges.md).
 
 ## 3. Applying `BUT / THEREFORE`, `2 + 2`, and Kuleshov Cuts
 
