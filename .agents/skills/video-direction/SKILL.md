@@ -59,6 +59,20 @@ Load only the reference needed for the current task:
   down on the clasp, never looking at the camera`). Use continuous prose for
   slow performance, timestamped micro-beats (`0-2s`, `2-5s`) for timed stages,
   and `[MASTER PROMPT]` + `[SHOT 1..N]` only on native multi-shot engines.
+- **Body-led shots (a face is optional):** For each human shot ask whether the
+  beat lives in the face or in the body. Entrances, walks, runs, carrying,
+  picking up, and handling objects often play stronger on feet, hands, or the
+  back: movement looks more physical and alive, and no likeness can drift.
+  - *Frame:* a floor-level wide lens on approaching steps, a tight insert on
+    hands at work, a following shot from behind, or a body cropped at the chest.
+    Compose it that way in the `R3` still, so the crop reads as a choice.
+  - *Prompt:* one action with weight: heel strike, knee bend, the swing of a
+    carried bag, cloth pulling, grip tightening. Keep wardrobe and props exact,
+    since they now identify the character.
+  - *Cost:* such shots need no face references or lip-sync, so a cheaper silent
+    engine is the first choice.
+  - *Keep the face* for introductions, decisions, reactions, and on-lip lines; a
+    good pattern is body for the action, then face for what it means.
 - **Camera control, optics & narrative motivation:** Route every shot through
   [`references/camera-control.md`](references/camera-control.md) and align
   framing, camera stillness vs. movement, lighting shifts, and `0.1s` hero

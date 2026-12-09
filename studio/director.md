@@ -19,6 +19,7 @@ Keep under 60 lines; private or personal overrides belong in gitignored `studio/
 - **Editorial craft:** Prefer pure `0.00s` hard cuts locked to musical bars and real in-camera continuity; never mask continuity breaks with post-production wipes, dissolves, or digital crop-zooms.
 - **Calm cinema, never a social-clip edit:** No fast transitions, flashes, or whooshes between scenes. The story is thought through in advance, scenes connect through real shots and sound, clips play at natural speed, and the pace lets a first-time viewer follow. Add linking shots before re-shooting approved ones.
 - **Sound is half the film:** Plan professional sound design with the script; all speech is in the Director's language with matching lips.
+- **Bodies act too:** Design some shots around feet, hands, or the back; they show the physics and plasticity of movement better and feel like cinema.
 - **Real people stay recognisable:** Build the full face and emotion set first, choose the image engine by a side-by-side on the real photos, and keep natural skin. Show lived-in places from several angles with muted natural light, no neon or gloss.
 
 ## Production & Budget Routing
