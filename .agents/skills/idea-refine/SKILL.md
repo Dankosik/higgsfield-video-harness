@@ -10,9 +10,9 @@ disable-model-invocation: true
 # Idea refine
 
 Identify the primary viewer, the moment they see the video and the change
-in feeling or action that would make it work. Compare two or three distinct
-directions. Recommend the smallest format and duration that test the riskiest
-assumption with the least irreversible spend.
+in feeling or action that would make it work. Contrast distinct directions
+where the choice is open. Recommend the smallest format and duration
+that test the riskiest assumption with the least irreversible spend.
 
 State what falls outside the test and what evidence would change the choice.
 Label unsupported targets as provisional. Return a direction ready for

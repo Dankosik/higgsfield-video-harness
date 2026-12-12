@@ -10,6 +10,13 @@ At 120 BPM and 24 fps a beat is 12 frames. A sequence of 12, 8, 6 and
 
 ## Shotlist edits
 
+For an alternate sequence, keep an edit copy of the current shotlist in
+`media/work/`. Feed it to `scripts/assemble.sh` via `--manifest` with the
+original campaign directory (`--campaign`), distinct `--out` and
+`--stems-dir` paths. Use it only to assemble the assigned material.
+Keep temporary substitutions identifiable. Record any accepted edit in
+the canonical shotlist with the Producer before finishing.
+
 - **Per-shot editing in `shotlist.json` (`shots[].edit`) & mixed `still_only`:**
   - `source_clip` + `trim_in` / `trim_out` — **Partial-Take Harvesting** (slice
     the cleanest 2–4s windows out of `batch=2–4` or `15–30s` `Seedance 2.5`

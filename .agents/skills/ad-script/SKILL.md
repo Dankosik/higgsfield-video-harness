@@ -5,16 +5,18 @@ description: "Timed commercial scripts. Use when writing or auditing a spot for 
 
 # Ad script
 
-Write a filmable spot that proves one product property on mute. Resolve
-missing product or runtime. If the brief leaves the situation open, choose
-one that passes the [swap test](../../../docs/ad-craft-glossary.md).
+Write a filmable spot with one clear promise or impression. Establish the
+product, viewing conditions and any fixed runtime. Let action carry the
+idea on mute by default. For sound-led work identify what the viewer
+needs to hear and when.
 For a choice of premises, use [ad concepts](../ad-concepts/SKILL.md).
 For an existing script, [audit the original](draft-audit.md) first.
 
 ## Deliverable
 
-The Producer authors the script and judges what reads on mute. Have the
-crew verify speech timing and keep the arithmetic with the script.
+The Producer authors the script. Use rough beats to explore a choice.
+For the finished script have the crew verify speech timing and keep
+the arithmetic with the script.
 
 Use the [script format](../../../campaigns/example-product-spot/script.md).
 Identify the product, proposition, runtime, brand entry and delivery tier.
@@ -29,9 +31,11 @@ using deliberate patter.
 - **Read-aloud budget.** Report spoken words, pauses, net seconds and words
   per second by beat and overall, with a verdict. Preserve earned pauses.
   A silent spot has zero spoken words.
-- **Mute test.** Cite where the picture alone proves the claim without
-  explanatory text. State what only the audio adds and whether the primary
-  misread is prevented. Both tests must pass for a finished script.
+- **Viewing conditions.** For silent placements the mute test must pass.
+  Cite where the picture alone carries the promise without explanatory
+  text. For sound-led placements identify the decisive sound and test
+  it against the picture. Verify the intended read on actual playback
+  once available. A script can only predict it.
 
 ## Cadence
 

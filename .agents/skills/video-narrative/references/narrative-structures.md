@@ -19,7 +19,7 @@ Choose the mode that best carries the `State Shift` in `Narrative Lock`:
 ### `6s` Bumper / Social Hook (1 Turn Only)
 - **Budget:** 2–3 shots, 1 `BUT` turn, 0 secondary subplots.
 - **Spine:** `Setup (0–2s)` -> **`BUT`** `Visual turn / proof (2–4.5s)` -> `Button (4.5–6s)`.
-- **Consideration:** One unmistakable `0.1s` silhouette or physical action carries the entire thought. Cut any intro card.
+- **Consideration:** Try a recognizable silhouette or action on the first beat when the placement depends on instant recognition.
 
 ### `15s` Hero / Tactile Proof Spot (Setup -> Proof -> Resonance)
 - **Budget:** 3–4 shots, 1 clear `State Shift`, 1–2 `[PAUSE Ns]` holds (`>= 1.5s` each).
@@ -49,10 +49,10 @@ Choose the mode that best carries the `State Shift` in `Narrative Lock`:
 ## 3. Applying `BUT / THEREFORE`, `2 + 2`, and Kuleshov Cuts
 
 ### The `BUT / THEREFORE` Audit
-Write one line per beat transition before locking `script.md`:
+For a story driven by cause and effect, try describing each transition.
 - **Pass:** `Beat 1 (rushed clutter) --BUT--> Beat 2 (single calm cue stops rhythm) --THEREFORE--> Beat 3 (focused result) --BUT--> Beat 4 (one detail adjusted in place) --THEREFORE--> Beat 5 (brand lock).`
 - **Fail (`AND THEN`):** `Beat 1 (clutter) --AND THEN--> Beat 2 (pretty product macro) --AND THEN--> Beat 3 (hero rolls suitcase across floor) --AND THEN--> Beat 4 (hero leaves apartment).`
-- Fix any `AND THEN` link by either **cutting** the redundant beat (Deletion Test) or **rewriting** the trigger so Beat `N` physically causes or contrasts Beat `N+1`.
+- If a link adds nothing, try omitting it or changing the trigger. Keep a bridge that carries orientation or rhythm.
 
 ### The `2 + 2` Rule (Withholding "4")
 - Give the viewer **two concrete observable facts (`2 + 2`)** and let their brain assemble the conclusion (**`4`**) during an earned `[PAUSE Ns]` hold:

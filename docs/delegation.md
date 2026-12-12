@@ -13,9 +13,12 @@ the creative work and report the missing capability.
 
 Give the result, intended effect, fixed choices, source locations and
 boundaries. Include the campaign, round, assigned assets and write scope
-when relevant. Relay exact Director permissions, including any cumulative
-round cap and authorized private inputs. Default to no spend, uploads or
-publication. Leave tool choice, supporting steps and recovery with the worker.
+when relevant. For editorial tests identify the question, viewing conditions,
+current cut, neighboring material and what is temporary. Ask for the actual
+options and cut the Producer needs to judge. Relay exact Director permissions,
+including any cumulative round cap and authorized private inputs. Default
+to no spend, uploads or publication. Leave tool choice, supporting steps
+and recovery with the worker.
 
 > Give me three versions of the kitchen scene in cold morning light. She
 > should feel alone even in the wide shot. Preserve the approved cast and
@@ -41,17 +44,21 @@ and inspection on request. Never paste a technical report into the handoff.
 
 ## Pre-Dailies Visual Critic
 
-For R2–R5 media the Producer starts a fresh read-only reviewer when the
-worker returns a candidate ready for review. Pass only the stage, exact
-candidate and the worker's neutral pointer to [primary evidence](../.agents/skills/video-qa/SKILL.md).
-Exclude builder rationale, previous verdicts and the intended answer to
-a blind read. Neither subagent needs to spawn or contact another.
+For each media candidate ready for Dailies, including early tests and
+recuts, the Producer starts a fresh read-only reviewer. Pass only the
+stage, exact candidate and version, neutral viewing conditions and the
+worker's pointer to [primary evidence](../.agents/skills/video-qa/SKILL.md).
+Keep the brief, test criteria, builder rationale, prior verdicts and
+intended reading out of the first viewing. The reviewer opens campaign
+sources after recording that impression. Neither subagent needs to spawn
+or contact another.
 
 Send the reviewer's short verdict and identity back to the worker
 (`followup_task` in Codex). The worker logs it unchanged, handles repairs
 and returns a new candidate for fresh review when needed. Hold Dailies
 until logging succeeds. Keep failed or unverified work out. Surface unresolved
-concerns for a Director decision. The Producer judges the work personally.
+concerns for a Director decision. A verdict covers only the reviewed version
+and scope. The Producer judges the work personally and owns editorial changes.
 
 ## Review result
 

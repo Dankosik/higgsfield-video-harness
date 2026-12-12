@@ -21,7 +21,7 @@ All visual invariants and reusable taste seeds inherit directly from [Nord Ateli
 ## Format, audio & delivery
 
 - **Format & pacing:** 15 seconds total across three unhurried 5-second beats (`s01`, `s02`, `s03`), `16:9` widescreen aspect ratio, smooth filmic cadence.
-- **Feedback-Loop Studio progression (`R0`–`R5`):** Lookbook variants (`R2`), hero stills + music + still animatic (`R3`), low-cost preview motion starting with the highest-risk bench-lift beat (`s02`) and full preview cut (`R4`), followed by full-resolution broadcast-ready web master delivery (`R5`), pausing at every round for Director Dailies approval and explicit round-budget sign-off.
+- **Working together** — I want to choose the traveler's styling and see the lift in context before we make the other moving shots. The Producer can refine the cuts within that direction. Bring me the full draft before finishing and the master for final approval. Each round's spending needs my explicit approval.
 - **Audio architecture:** Zero voiceover. Crisp real-world sound from each beat (brass clasp click, leather tension creak, bag lift against limestone, receding footsteps in a stone hall) leads clearly over a sparse, quiet solo cello and muted felt upright piano bed — broadcast-ready web delivery with clean dynamic balance and zero rushed or sped-up audio.
 - **Deliverables:** Final broadcast-ready web master (`media/exports/master.mp4`), separated video, music, and sound-effects tracks (`media/exports/stems/`), visual Dailies review boards, cumulative `taste-log.md`, and a complete credit spend summary.
 
@@ -61,11 +61,11 @@ All visual invariants and reusable taste seeds inherit directly from [Nord Ateli
 - **Rejected:** Multi-location travel montage spanning apartment, taxi, airport terminal, and boutique hotel.
 - **Why:** Three 5-second beats establish stronger craft conviction inside one coherent architectural space and dramatically improve cross-beat product and lighting consistency.
 
-### M3 — Round-by-round Dailies locking from Lookbook to final master
+### M3 — Make the bag feel substantial and easy to carry
 - **Binding:** hard
-- **Decision:** Lock traveler styling in `R2` Lookbook (`lb_traveler_hand`), lock hero stills and pacing in `R3` Animatic, prove hand-grip and bag-weight realism on `s02` in `R4` Preview Motion, and promote only approved beats to `R5` Final Master.
-- **Rejected:** Jumping straight to full-resolution first-pass renders or running end-to-end without Director taste checkpoints.
-- **Why:** Locking lookbook, stills, and low-cost motion rhythm early catches aesthetic drift and hand-physics flaws before committing final master budget.
+- **Decision:** Preserve the chosen styling. Test the lift between the clasp closing and the traveler walking away. Review the whole rhythm before committing to the remaining motion.
+- **Rejected:** Approving the lift from a photograph or polishing every shot before seeing them together.
+- **Why:** The leather should take the weight while the traveler moves easily. If the traveler looks burdened, try changing where we cut to the first step before proposing a new take.
 
 ## Concrete viewer scenarios
 
