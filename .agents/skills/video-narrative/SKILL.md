@@ -11,8 +11,8 @@ a performer or narrator.
 
 ## Narrative Lock
 
-Keep six decisions consistent across `script.md`, `storyboard.md` and
-`shotlist.json` (`narrative_lock`).
+The Producer sets six decisions in the script and storyboard. The worker
+carries them into `shotlist.json` (`narrative_lock`).
 
 - **Human truth** — the recognizable friction, desire or physical reality.
 - **State shift** — before, visible turn, after.

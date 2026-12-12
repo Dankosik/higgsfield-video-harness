@@ -10,8 +10,9 @@ different, equally good approach would still satisfy the instruction.
 - [AGENTS.md](../AGENTS.md) covers shared authority and entry points. Keep
   model catalogs, flag lists and links into skill references out of it.
 - [Workflow](workflow.md) owns campaign decisions and deliverables.
-  [Delegation](delegation.md) owns handoffs and role output schemas.
-  Roles specify scope, access and the result to return.
+  [Delegation](delegation.md) owns dispatch and the result each caller needs.
+  Put technical steps in the [worker guide](production.md) or owning skill.
+  Keep the Producer able to commission a result from creative sources alone.
 - A skill's description helps the agent recognize the task. Its body explains
   the result and links to the relevant reference for each specialized decision.
   Name the trigger in the link, such as “reverse angles” or “VO overflow”.
@@ -23,7 +24,11 @@ different, equally good approach would still satisfy the instruction.
 
 ## Compatibility
 
-`make check-instructions` checks file limits, metadata, references, role schemas
+Use [native roles](../.codex/agents) with `name`, `description` and
+`developer_instructions`. Point to the applicable handoff section so the
+same file works as a brief when the client lacks a role selector.
+
+`make check-instructions` checks file limits, metadata, references, role contracts
 and [Codex configuration](../.codex/config.toml) against the
 [project defaults](../.agents/codex-project.toml). Model-invoked skills have
 a short “Use when” description. Explicit workflows (`idea-refine`, `grilling`,

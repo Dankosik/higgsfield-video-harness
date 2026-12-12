@@ -13,7 +13,7 @@ State any runtime assumption.
 Offer four or five premise cards. Each needs a title, a one-sentence visual
 pitch, the proof on screen and how the turn fits the time. Vary the situation,
 point of view and proof, keeping the proposition and any selected
-[reference mechanism](../ad-references/SKILL.md) intact.
+mechanism from the crew's reference research intact.
 
 A [swap test](../../../docs/ad-craft-glossary.md) should break the premise
 with both a direct competitor and an adjacent substitute. Name the substitute

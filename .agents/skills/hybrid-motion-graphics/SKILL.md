@@ -1,6 +1,6 @@
 ---
 name: hybrid-motion-graphics
-description: "Hybrid launch films. Use when combining footage with editable UI, kinetic type, captions or brand overlays."
+description: "Production worker. Use for hybrid films with editable UI, kinetic type, captions or brand overlays."
 ---
 
 # Hybrid motion graphics

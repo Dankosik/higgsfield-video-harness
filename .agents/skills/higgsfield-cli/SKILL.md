@@ -1,6 +1,6 @@
 ---
 name: higgsfield-cli
-description: "Higgsfield. Use when choosing models, checking Web Unlimited, quoting, uploading, generating or mastering."
+description: "Production worker. Use for Higgsfield model choice, Web Unlimited, quotes, uploads, generation and mastering."
 ---
 
 # Higgsfield
@@ -12,7 +12,7 @@ IDs only. Local paths can silently upload files.
 
 ## Campaign execution
 
-- Default to the browser agent on higgsfield.ai for eligible visuals.
+- Use available browser tools on higgsfield.ai for eligible visuals.
   Confirm the round and verify the Generate button itself says `Unlimited`
   (`0 cr.`) before each run. Badges, CLI, MCP, Canvas and Supercomputer
   do not qualify. Leave login and CAPTCHA to the Director.
@@ -25,7 +25,7 @@ IDs only. Local paths can silently upload files.
   variant allowance and `Max auto-retries/asset` per variant and version.
   Never bypass a refusal.
 - Record Web generations with `log-web`, tracked uploads with `upload --round`
-  and check reservations with `status`. [Reconcile](../../../docs/delegation.md#recovery)
+  and check reservations with `status`. [Reconcile](../../../docs/production.md#recovery)
   uncertain jobs before retrying.
 
 ## Mastering

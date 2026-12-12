@@ -4,7 +4,7 @@ At R0, choose the first matching track for the main deliverable. Use the
 request, footage and references. Describe the choice plainly. Ask only if
 competing interpretations change what the Director will receive.
 
-| Main goal | `production_track` | Guidance |
+| Main goal | `production_track` | Worker guidance |
 | --- | --- | --- |
 | Keep a filmed performance while changing the shot | `v2v_one_take` | [Live-action rewrite](../.agents/skills/video-v2v-rewrite/SKILL.md) |
 | Stage complex action, creatures, impossible geometry or live plate effects | `previz_3d_vfx` | [Previz and VFX](../.agents/skills/video-previz-vfx/SKILL.md) |
@@ -13,8 +13,19 @@ competing interpretations change what the Director will receive.
 | Produce a faceless episode or repurpose long footage | `youtube_and_clipping` | [YouTube and clipping](../.agents/skills/youtube-clipping/SKILL.md) |
 | Build a commercial, promo or narrative film from scratch | `scratch_cinema` | [Campaign workflow](workflow.md) |
 
-Keep `production_track` consistent in `brief.md` and `shotlist.json`.
-After activation, change it only on an explicit Director request recorded
+The Producer sets the track in the brief. The worker mirrors it in the
+shotlist and loads the relevant guidance. Bring these choices to the
+Director before dependent work.
+
+- For a live-action rewrite the take replaces R2–R3 casting and stills.
+  Agree what may change and preserve the performance.
+- For effects settle blocking and scale before motion spend.
+- For hybrid work confirm layout, palette and product geometry first.
+- For ad tests choose the buyer question and verify claims with the crew.
+- For episodes confirm research, script, look, narrator and references.
+  For a clips batch seek approval on a preview before the rest.
+
+After activation, change the track only on an explicit Director request recorded
 in `taste-log.md`. Every track retains the [studio boundaries](../AGENTS.md),
 independent review and campaign assembly checks.
 

@@ -1,6 +1,6 @@
 ---
 name: video-previz-vfx
-description: "VFX and 3D previz. Use when planning complex blocking, creatures, mirrors, loops or live-action composites."
+description: "Production worker. Use for complex blocking, 3D previz, creatures, mirrors, loops or live-action composites."
 ---
 
 # Previz and VFX

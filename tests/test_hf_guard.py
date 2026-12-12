@@ -202,7 +202,9 @@ MOCK_HF_SCRIPT = textwrap.dedent(
                 {
                     "job_id": job_id,
                     "status": status,
-                    "credits": 0 if status in ("in_progress", "timeout") else cost,
+                    "credits": None if os.environ.get("MOCK_HF_NO_CHARGE_INFO") else (
+                        0 if status in ("in_progress", "timeout") else cost
+                    ),
                     "url": None if status in ("in_progress", "timeout") else out_url,
                 }
             )
@@ -396,6 +398,7 @@ class TestHfGuard(unittest.TestCase):
         env["MOCK_HF_COST"] = "15"
         env["MOCK_HF_BALANCE"] = "500"
         for key in (
+            "MOCK_HF_NO_CHARGE_INFO",
             "MOCK_HF_REJECT",
             "MOCK_HF_URL_OVERRIDE",
             "MOCK_HF_CREATE_STATUS",
@@ -441,6 +444,47 @@ class TestHfGuard(unittest.TestCase):
             for line in path.read_text(encoding="utf-8").splitlines()
             if line.strip()
         ]
+
+    def test_summary_separates_reported_estimated_and_reserved_without_job_details(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            camp = tmp / "camp"
+            _write_brief(camp, campaign_cap=100, max_retries=1)
+            mock_bin, env, _, _ = self._setup_env(tmp)
+            for shot, flags in (
+                ("s01", {}),
+                ("s02", {"MOCK_HF_NO_CHARGE_INFO": "1"}),
+                ("s03", {"MOCK_HF_CREATE_STATUS": "timeout"}),
+            ):
+                rc, result, err = self._run_guard([
+                    "run", "--campaign", str(camp), "--round", "R4", "--round-cap", "80",
+                    "--shot", shot, "--kind", "video", "--model", "cinematic_studio_video_4_0",
+                    "--higgsfield-bin", str(mock_bin),
+                ], env | flags)
+                expected = "in_progress" if shot == "s03" else "completed"
+                self.assertEqual(result.get("status"), expected, (rc, err, result))
+
+            # Old receipts may have filled actual_credits from the estimate.
+            legacy = {"job_id": "old-job", "round": "R4", "status": "completed", "actual_credits": 4}
+            ledger = camp / "receipts.jsonl"
+            with ledger.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(legacy) + "\n")
+            args = ["status", "--campaign", str(camp)]
+            rc, summary, err = self._run_guard(args + ["--summary"], env)
+            self.assertEqual(rc, 0, err)
+            self.assertEqual(summary, {
+                "ok": True, "campaign_cap": 100, "reported_credits": 15,
+                "unverified_credits": 19, "unverified_jobs": 2, "active_reserved": 15,
+                "remaining_campaign": 51,
+            })
+            _, detailed, _ = self._run_guard(args + ["--json"], env)
+            self.assertEqual(detailed["remaining_campaign"], summary["remaining_campaign"])
+            self.assertIn("shots", detailed)
+
+            ledger.write_text("invalid json", encoding="utf-8")
+            rc, error, _ = self._run_guard(args + ["--summary"], env)
+            self.assertNotEqual(rc, 0)
+            self.assertEqual(error, {"ok": False, "error_code": "corrupt_receipts"})
 
     def test_preflight_succeeds_and_reports_exact_remaining_credits(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_str:

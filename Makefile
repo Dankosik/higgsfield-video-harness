@@ -29,7 +29,7 @@ shellcheck: ## Lint all shell scripts with ShellCheck
 docs-check: ## Verify all relative Markdown links and heading anchors offline
 	$(PYTHON) scripts/check-docs.py .
 
-check-instructions: ## Validate .agents/ roles, skills, openai.yaml, and .codex/config.toml sync
+check-instructions: ## Validate .codex/agents, skills, openai.yaml, and .codex/config.toml sync
 	$(PYTHON) scripts/check-instructions.py .
 
 memory-lint: ## Validate studio/ memory, brands/*/taste.md caps, taste-active.md freshness, and review logs

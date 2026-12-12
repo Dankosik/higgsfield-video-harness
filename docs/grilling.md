@@ -1,8 +1,8 @@
 # Clarifying a creative decision
 
 Ask about decisions only the Director can make. Use the brief, brand files,
-photos and live account facts for everything already knowable. Own technical
-choices. Record reversible assumptions with a specific `Reopen if` condition.
+photos and crew findings for everything already knowable. Commission any
+missing research. Record reversible assumptions with a specific `Reopen if` condition.
 
 The useful questions depend on what is unsettled. Who is watching, what
 should change for them, and what might they misunderstand? Which brand

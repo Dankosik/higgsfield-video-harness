@@ -49,10 +49,11 @@ class TestRepoChecks(unittest.TestCase):
             0,
             msg=f"check-instructions.py failed:\nstdout={proc.stdout}\nstderr={proc.stderr}",
         )
-        self.assertIn("roles=4", proc.stdout)
+        role_count = len(list((REPO_ROOT / ".codex/agents").glob("*.toml")))
+        self.assertIn(f"roles={role_count},", proc.stdout)
         self.assertIn("skills=18", proc.stdout)
 
-    def test_minimalist_docs_layout_and_thirteen_skills_exist(self) -> None:
+    def test_minimalist_docs_layout_and_skills_exist(self) -> None:
         expected_skills = (
             "idea-refine",
             "grilling",
@@ -86,6 +87,7 @@ class TestRepoChecks(unittest.TestCase):
             "flows.md",
             "workflow.md",
             "delegation.md",
+            "production.md",
             "grilling.md",
             "writing-for-agents.md",
             "ad-craft-glossary.md",
@@ -99,7 +101,7 @@ class TestRepoChecks(unittest.TestCase):
             "Superseded multi-file docs/video-workflow/ tree must remain removed",
         )
         self.assertFalse(
-            (REPO_ROOT / ".agents" / "roles" / "adjudicator-agent.toml").exists(),
+            (REPO_ROOT / ".codex" / "agents" / "adjudicator-agent.toml").exists(),
             "Redundant adjudicator-agent.toml role must remain removed",
         )
 
@@ -360,44 +362,32 @@ class TestRepoChecks(unittest.TestCase):
         self.assertTrue(st["ok"])
         self.assertEqual(_extract_campaign_cap(st), 400, msg=st)
 
-    def test_check_instructions_catches_broken_role_output_schema_anchor(self) -> None:
+    def test_native_roles_and_dispatch_must_be_available(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_str:
-            tmp_root = Path(tmp_str)
-            shutil.copy2(REPO_ROOT / "AGENTS.md", tmp_root / "AGENTS.md")
+            root = Path(tmp_str)
+            shutil.copy2(REPO_ROOT / "AGENTS.md", root)
             for sub in (".agents", ".codex", "docs"):
-                shutil.copytree(REPO_ROOT / sub, tmp_root / sub)
+                shutil.copytree(REPO_ROOT / sub, root / sub)
 
-            ok_proc = self._run_py("check-instructions.py", str(tmp_root))
-            self.assertEqual(
-                ok_proc.returncode,
-                0,
-                msg=f"Clean repo copy should pass check-instructions.py:\n{ok_proc.stdout}\n{ok_proc.stderr}",
-            )
+            def check_error(expected: str) -> None:
+                proc = self._run_py("check-instructions.py", str(root))
+                self.assertEqual(proc.returncode, 1, msg=proc.stdout + proc.stderr)
+                self.assertIn(expected, proc.stdout)
 
-            role_toml = tmp_root / ".agents" / "roles" / "reviewer-agent.toml"
-            original = role_toml.read_text(encoding="utf-8")
-            mutated = original.replace(
-                'output_schema = "docs/delegation.md#review-result"',
-                'output_schema = "docs/delegation.md#nonexistent-anchor-fragment"',
-                1,
-            )
-            self.assertNotEqual(original, mutated, "Expected to mutate reviewer-agent.toml output_schema")
-            role_toml.write_text(mutated, encoding="utf-8")
+            reviewer = root / ".codex" / "agents" / "reviewer-agent.toml"
+            original = reviewer.read_text(encoding="utf-8")
+            reviewer.unlink()
+            check_error("missing required role")
+            reviewer.write_text(original.replace("developer_instructions", "instructions"), encoding="utf-8")
+            check_error("developer_instructions")
+            reviewer.write_text(original.replace("#review-result", "#wrong"), encoding="utf-8")
+            check_error("docs/delegation.md#review-result")
+            reviewer.write_text(original, encoding="utf-8")
 
-            bad_proc = self._run_py("check-instructions.py", str(tmp_root))
-            combined = f"{bad_proc.stdout}\n{bad_proc.stderr}"
-            self.assertEqual(
-                bad_proc.returncode,
-                1,
-                msg=f"Expected check-instructions.py to reject broken output_schema #anchor:\n{combined}",
-            )
-            self.assertTrue(
-                any(
-                    tok in combined.lower()
-                    for tok in ("nonexistent-anchor-fragment", "anchor", "output_schema")
-                ),
-                msg=f"Expected anchor diagnostic, got:\n{combined}",
-            )
+            for config in (root / ".codex/config.toml", root / ".agents/codex-project.toml"):
+                text = config.read_text(encoding="utf-8")
+                config.write_text(text.replace("enabled = true", "enabled = false"), encoding="utf-8")
+            check_error("agents.enabled")
 
     def test_check_instructions_enforces_layering_description_budget_and_orphan_refs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_str:

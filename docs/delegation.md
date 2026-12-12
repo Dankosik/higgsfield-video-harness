@@ -1,74 +1,63 @@
 # Delegation and review
 
-The Root Producer owns campaign state (`brief.md`, both taste files and
-`shotlist.json`), records Director approvals and handles recovery.
-Give each delegate a fresh context (`fork_turns: "none"` where supported),
-its outcome, relevant primary sources and limits. The [roles](../.agents/roles) use the result formats below.
+## Dispatch
 
-- [Evidence](#evidence-result) answers a factual question read-only.
-- [Specialist](#specialist-result) proposes creative work read-only.
-- [Worker](#worker-result) executes an authorized unit in disjoint asset,
-  prompt and QC paths. Keep binary media in the campaign workspace.
-  Reuse only for the same asset, version, paths and round cap. The guard owns shared receipts.
-- [Reviewer](#review-result) independently checks the media read-only.
+Start a fresh context for each technical outcome and each independent
+review. In Codex use `spawn_agent` with `fork_turns: "none"`. Use `agent_type`
+to select the
+[worker](../.codex/agents/worker-agent.toml) or
+[reviewer](../.codex/agents/reviewer-agent.toml) when supported. Otherwise
+name the role file in the assignment and have the fresh agent read it and
+[AGENTS.md](../AGENTS.md). If fresh dispatch is unavailable, continue only
+the creative work and report the missing capability.
+
+Give the result, intended effect, fixed choices, source locations and
+boundaries. Include the campaign, round, assigned assets and write scope
+when relevant. Relay exact Director permissions, including any cumulative
+round cap and authorized private inputs. Default to no spend, uploads or
+publication. Leave tool choice, supporting steps and recovery with the worker.
+
+> Give me three versions of the kitchen scene in cold morning light. She
+> should feel alone even in the wide shot. Preserve the approved cast and
+> room in the campaign brief. R2, kitchen variants A–C only, local or verified
+> free work, no private uploads.
+
+Wait for meaningful changes. Keep follow-ups with the same worker inside
+unchanged scope and limits. When replacing a worker, stop overlapping writes
+and have its successor reconcile outstanding work first.
+
+## Producer result
+
+Apply this boundary to **every** message and final answer, including failures.
+Give status, the answer or links to viewable work, credits spent (separate
+pending or uncertain amounts), material limitations and any decision needed.
+Send updates only for changes to the plan or decisions that need action.
+Escalate only for creative changes, new authority or budget, or a genuine
+blocker after viable authorized recovery.
+
+Keep commands, prompts, attempts, IDs, diagnostics and intermediate outputs
+in the worker context and scoped files. Leave a durable trail for recovery
+and inspection on request. Never paste a technical report into the handoff.
 
 ## Pre-Dailies Visual Critic
 
-For R2–R5 media, start a fresh `reviewer-agent` without builder rationale.
-Supply the primary materials and evidence for the stage in
-[video QA](../.agents/skills/video-qa/SKILL.md). The reviewer returns a
-verdict. The Root Producer logs every verdict with `qa_media.py log-review`
-including reviewer ID and applicable proof files in `qc/review-log.jsonl`.
-Missing proof requires a new handoff. The Director decides taste and sign-off.
+For R2–R5 media the Producer starts a fresh read-only reviewer when the
+worker returns a candidate ready for review. Pass only the stage, exact
+candidate and the worker's neutral pointer to [primary evidence](../.agents/skills/video-qa/SKILL.md).
+Exclude builder rationale, previous verdicts and the intended answer to
+a blind read. Neither subagent needs to spawn or contact another.
 
-## Recovery
+Send the reviewer's short verdict and identity back to the worker
+(`followup_task` in Codex). The worker logs it unchanged, handles repairs
+and returns a new candidate for fresh review when needed. Hold Dailies
+until logging succeeds. Keep failed or unverified work out. Surface unresolved
+concerns for a Director decision. The Producer judges the work personally.
 
-A guard refusal or repeated policy block returns `NEEDS_PARENT`. For timeouts,
-429s or uncertain submissions, reconcile `receipts.jsonl` with live
-`higgsfield generate list --json` or `soul-id list --json` before replacing a
-worker or retrying. Resume existing jobs and retry failed downloads locally.
-An in-flight reservation is not permission to submit again.
+## Review result
 
-Address the cause of failures within approved retries and spend. For
-`ip_detected`, use an original description of the intended visual.
-At a limit, report the blocker or remaining concern honestly at Dailies.
-
-## Output Envelopes
-
-### Evidence Result
-```text
-question: <read-only discovery question>
-commands_run: <exact CLI or probe commands>
-locators: <paths, model/workflow IDs, receipt ranges>
-findings: <exact JSON excerpts, live generate cost, or media metrics>
-gaps: <none | missing file, auth gap, or unavailable schema field>
-```
-
-### Specialist Result
-```text
-angle: <concept | script | storyboard | lookbook contrast | prompt repair | anti-IP>
-taste_anchors: <TL-NN IDs and LOCKED asset IDs honored>
-proposal: <creative options, script/storyboard draft, or prompt text>
-tradeoffs: <visual, pacing, or cost trade-off>
-gaps: <none | missing brief.md truth or upstream asset>
-```
-
-### Worker Result
-```text
-round: <R2 | R3 | R4 | R4A | R4B | R5>
-asset_id: <lookbook id | sNN.still | sNN.video | audio | export>
-status: DONE | NEEDS_PARENT
-outputs: <media, prompt, and QC paths written inside disjoint scope>
-receipts: <reservation_id, job_id or upload_id, credits, attempt>
-qa_summary: <qa_media.py JSON summary, contact-sheet/lookbook path, and R5/upscale 1:1 --crops path>
-blocker: <none | BUDGET_CAP | asset_locked | POLICY_BLOCK | retry_limit_exceeded | variant_limit_exceeded | reservation_in_flight | error>
-```
-
-### Review Result
-```text
-candidate: <round and exact asset/sheet paths inspected>
-verdict: PASS | CONCERNS | FAIL | REVIEW_HANDOFF_INVALID
-findings: <anchor, defect class (MEDIA_TECH_DEFECT | VISUAL_DRIFT_DEFECT | TASTE_REGRESSION | CONTINUITY_DEFECT | NARRATIVE_DEFECT | POLICY_BLOCK | BUDGET_CAP | CONCERN | FOLLOW_UP), impact, or none>
-evidence_boundary: <files, qa_media.py reports, images and playback inspected, gaps>
-reopen_owner: <Worker(<asset_id>) | Root Producer | none>
-```
+Identify the exact candidate and version, verdict, material finding with
+location and impact, any evidence gap and who can resolve it. Include
+the defect class and whether you watched the video with sound if present.
+Keep the verdict within the [same boundary](#producer-result).
+The [QA rubric](../.agents/skills/video-qa/SKILL.md#verdict) and
+`qa_media.py log-review` define valid verdicts and defect classes.
