@@ -130,10 +130,10 @@ def _render_taste_log_template(slug: str, brand: str | None, has_brand_taste: bo
         "\n"
         f"{seed_line}"
         "\n"
-        "Cumulative Director taste memory for this campaign. Append a new `### TL-<NN>` entry\n"
-        "after each round's Dailies review using `Approved / LOCKED`, `More of`, `Change / Steer`,\n"
-        "and `Never` bullets (plus optional `Supersedes: TL-<prev>` when overriding an earlier rule),\n"
-        "then rebuild `taste-active.md` via `make memory-compile CAMPAIGN=<slug>`.\n"
+        "Director decisions and reasons, one `### TL-<NN>` per reaction.\n"
+        "Use `Approved / LOCKED`, `More of`, `Change / Steer` or `Never` bullets.\n"
+        "Mark overrides with `Supersedes: TL-<prev>`. Refresh `taste-active.md` with\n"
+        "`make memory-compile CAMPAIGN=<slug>`.\n"
     )
 
 

@@ -1,5 +1,5 @@
 interface:
   display_name: "Grilling"
-  short_description: "Interview on meaning and creative forks in frontier rounds"
+  short_description: "Clarify the brief or resolve a creative choice with the Director"
 policy:
   allow_implicit_invocation: false

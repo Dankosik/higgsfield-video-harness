@@ -1,24 +1,10 @@
-# Model Selection, Benchmarks & Web Unlimited-First Routing
+# Model comparisons and Web availability
 
-Benchmark-grounded routing for choosing **free Web Unlimited (`0 cr.`)**,
-**economy CLI drafts**, or **flagship CLI finals** across `R2`–`R5`. Always
-confirm live CLI pricing via `higgsfield generate cost` before quoting—credit
-snapshots below reflect the `ultra` plan verified on live `higgsfield 1.2.3` as
-of `2026-11-27` and may drift.
+These observations reflect the Ultra plan and CLI 1.2.3 on 2026-11-27.
+Use [current checks and authorization](../SKILL.md) for every quote and
+generation. The examples below cannot establish current availability.
 
-## Generation Priority Ladder
-
-Web `Unlimited` (`0 cr.`) is the **mandatory default** for active-rotation image
-and video rounds on Unlimited-eligible subscriptions—never quote CLI credits as
-the default price for models confirmed `0 cr.` in the live Web UI.
-**Rotation, scope & CTA trap (host-verified `2026-11-27`):** Official fine print
-states *"Unlimited models and Free Generations on plans are accessible only via
-higgsfield.ai and are not accessible on MCP/CLI, Canvas or Supercomputer."*
-Always verify the **Generate CTA button itself flips to `Unlimited` (`0 cr.`)**,
-not just a model-card badge/switch: on monthly `Ultra`, models such as
-`Nano Banana Pro`, `GPT Image 2`, `Seedance 2.5`, and `Kling 3.0` display
-`Unlimited` badges/switches that redirect to `/market#image-unlimited`,
-`/market#video-unlimited`, or Annual upgrade paywalls.
+## Web Unlimited
 
 - **Verified monthly `Ultra` active `Unlimited (0 cr.)` snapshot (`2026-11-27`):**
   - `/ai/image`: `Seedream 5.0 lite` (`2K/3K/4K`), `Seedream 4.5` (`2K/4K`),
@@ -27,75 +13,18 @@ not just a model-card badge/switch: on monthly `Ultra`, models such as
   - Video on monthly `Ultra`: **`0` active Unlimited video models** (annual or
     `/market#video-unlimited` add-on gated; re-verify CTA button each session).
 
-1. **Web UI `Unlimited` (`0 cr.`) via built-in browser agent (Priority 1 — DEFAULT):**
-   On `ultra` and eligible plans, route active-rotation image/video runs to the
-   built-in `browser` subagent on `higgsfield.ai` first (never Canvas or
-   Supercomputer, which are excluded from Unlimited), verify the **Generate CTA
-   button itself reads `Unlimited` (`0 cr.`)** before triggering (fail closed:
-   never click a paid web button or paywall redirect without Director approval),
-   and download outputs straight into `campaigns/<slug>/media/`.
-2. **Economy CLI drafts (Priority 2 — FALLBACK ONLY):** Use paid CLI via
-   `hf_guard.py run` only when the target model has no `0 cr.` CTA button on
-   `higgsfield.ai` (e.g., audio/TTS/SFX, 3D, compositing utilities, monthly
-   `Ultra` video when 0 video models are in rotation, or paywall-gated image
-   models), the web queue stalls critically, or the Director explicitly asks to
-   spend CLI credits for parallel speed (`0.12–0.75 cr.` stills; `5–7.5 cr.`
-   `720p` video or `15 cr.` `seedance_2_5 --draft true`).
-3. **Flagship CLI finals (Priority 3 — FALLBACK ONLY):** Check Web `Unlimited`
-   CTA first; reserve paid flagship CLI `1080p` renders (`15–80 cr.`) strictly
-   for Director-approved `R5` upgrades or high-risk multi-reference `R4A` pilots
-   where `Unlimited` is unavailable.
+### Web controls worth checking
 
-## Built-In Browser Agent Protocol (`higgsfield.ai` Unlimited, `0 cr.`)
-
-Use this mandatory default workflow to capture `0 cr.` Unlimited image or video
-generations without violating anti-bot boundaries:
-
-1. **Launch in the user's logged-in browser pane:** delegate to the `browser`
-   subagent (`Model: "flash"`) to open `https://higgsfield.ai`, select the
-   target model, and verify **four mandatory pre-click checks**:
-   - **`Unlimited` toggle is ON** AND the **Generate CTA button itself flips to
-     `Unlimited` (`0 cr.`)** (do NOT trust a model-card badge alone—if toggling
-     redirects to `/market` or an Annual paywall, or the CTA shows `> 0`, STOP
-     without clicking and report which models actually flip the CTA to
-     `Unlimited`).
-   - **Duration dropdown matches the prompt:** Higgsfield Web UI silently
-     retains the previous run's duration even when the prompt states another
-     length — explicitly verify and set `duration` before every click.
-   - **Genjutsu mode selector (`hf-mult-motion-control`):** Recreate/default
-     links open `Motion transfer`; manually switch to **`Objects swap`** before
-     clicking Generate for outfit or prop replacements.
-   - **`@Element` name parity:** keep identical `@char_*`, `@loc_*`, `@prop_*`
-     handles across `shotlist.json` (`element_handle`) and Cinema Studio folders
-     (`CHAR / PROPS / LOCATION / SCENES`) so pasted prompts auto-attach assets.
-2. **CAPTCHA / Login handoff (hard rule):** Never attempt to solve, click
-   through, or bypass a CAPTCHA, Cloudflare Turnstile, or login wall. Pause
-   immediately, notify the Director to complete login or solve the CAPTCHA
-   directly in the visible browser pane, and wait for confirmation.
-3. **Resume the same browser session:** Once the Director confirms the CAPTCHA
-   or login is cleared, call `send_message` on the **existing** browser
-   subagent conversation ID (do not spawn a fresh tab/agent) so it continues in
-   the cleared session to trigger the Unlimited generation(s) and download the
-   outputs.
-4. **Ingest & log into campaign truth:** Move/copy downloaded assets into the
-   expected `campaigns/<slug>/media/{lookbook,stills,shots}/` path, record every
-   `0 cr.` Web Unlimited generation trace via `hf_guard.py log-web`, run
-   `scripts/qa_media.py` and fresh `reviewer-agent` QC (logging verdicts via
-   `qa_media.py log-review`), record the selected file in `shotlist.json`, and
-   upload approved stills/lookbook winners via `hf_guard.py upload --round <R>`
-   (`0 cr.`) so downstream shots stay UUID-locked.
-5. **Fallback trigger & image-only Unlimited caching:** Some `Ultra`
-   subscriptions include **`Unlimited (0 cr.)` for images only** (toggling
-   video `Unlimited` redirects to `/market#image-unlimited`). Verify video
-   `Unlimited` availability **once per campaign session**; if video Unlimited
-   redirects or is unavailable for the needed model, cache that truth for the
-   session (stop re-probing video Unlimited), quote live CLI costs, and fall
-   back cleanly to Priority 2/3 via `hf_guard.py run`. Also fall back if queue
-   wait stalls the round or the Director explicitly asks to spend CLI credits
-   for speed.
-
-*Done when:* asset is saved under `campaigns/<slug>/media/`, passes internal
-QC, and (if used as a downstream reference) is uploaded via `hf_guard.py upload`.
+- A badge or toggle can lead to a plan upgrade. The Generate button
+  determines the real charge. A session with images only can skip
+  repeated checks for unavailable video until conditions change.
+- The duration selector can retain the previous take's length. Genjutsu
+  links can open Motion transfer when the intended mode is Objects swap.
+- Matching `@char_*`, `@loc_*` and `@prop_*` handles to the shotlist
+  and Cinema Studio folders helps attach the intended references.
+- Login and CAPTCHA belong to the Director. Resume the cleared session
+  after confirmation. A downloaded result belongs under the campaign's
+  `media/` directory and needs a Web receipt.
 
 ## Photorealistic, Brand & Vector Image Models — Benchmarks & Case Routing
 

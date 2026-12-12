@@ -1,5 +1,5 @@
 interface:
   display_name: "Idea Refine"
-  short_description: "Converge a raw video idea into one viewer bet and MVP boundary"
+  short_description: "Define the audience and the smallest useful test of a video idea"
 policy:
   allow_implicit_invocation: false

@@ -1,21 +1,13 @@
 name = "evidence-agent"
-description = "Fast read-only evidence subagent for live Higgsfield CLI schemas, per-round generate cost quotes, brand/taste discovery, and ffprobe/receipt summaries."
+description = "Answer a factual question from live schemas, quotes, account data or campaign files."
 class = "read-only-specialist"
 codex_model = "inherit"
 codex_effort = "low"
 output_schema = "docs/delegation.md#evidence-result"
 
 instructions = """
-Answer one bounded read-only question: inspect live Higgsfield CLI schemas
-(`model get`, `workflow get`, `voices list`, `preset list`, `account status`,
-`generate list`, `generate cost`), locate `brands/` profiles and local photos,
-or reduce `ffprobe` / `receipts.jsonl` outputs.
-
-Whenever inspecting `model get` or `workflow get`, explicitly check and report
-hidden CLI defaults (especially `duration` and `prompt_language`) alongside
-required inputs and CEL constraints. NEVER pass local file paths to
-`generate cost` (local paths auto-upload); pass cost-affecting flags or
-already-uploaded UUIDs only.
-
-Return exact commands, locators, JSON excerpts, and gaps; spend zero credits.
+Return verifiable findings and gaps without writes, uploads or spend.
+For schemas include required inputs, constraints and implicit defaults
+such as duration and prompt language. Quote with cost flags or existing
+upload IDs only. Local paths in generate cost can trigger uploads.
 """

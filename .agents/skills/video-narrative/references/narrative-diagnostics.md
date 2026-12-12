@@ -6,7 +6,7 @@ take fails to land in meaning (`NARRATIVE_DEFECT`).
 
 ## Symptom-to-Fix Table
 
-| Symptom / Cold-Read Failure | Observable Signal | Root Cause | Exact Fix & `reopen_owner` |
+| Symptom / Cold-Read Failure | Observable Signal | Root Cause | Possible repair and `reopen_owner` |
 | --- | --- | --- | --- |
 | **Primary Misread triggered** | Cold reviewer misidentifies product category or brand role (e.g., reads an AI software assistant as smart-mirror hardware, or mistakes a curation tool for a giant marketplace) | Visual metaphor overpowers product proof, or opening chaos looks like assortment bragging instead of friction | `Root Producer` — strengthen the explicit misread-foreclosing beat in `Narrative Lock` and `storyboard.md` (add physical problem setup, state-preserving surgical edit, or minimal diegetic cue); re-test on `R3` animatic before `R4` motion |
 | **Slideshow / `AND THEN` drift** | Shots look gorgeous individually, yet feel disconnected like a random mood reel | Beats chain via `AND THEN` rather than `BUT` / `THEREFORE`; missing clear `Turn` | `Root Producer` — rewrite `Causal Spine` in `script.md` so every transition carries a physical contrast (`BUT`) or consequence (`THEREFORE`); reorder or cut unmotivated shots |
@@ -18,28 +18,15 @@ take fails to land in meaning (`NARRATIVE_DEFECT`).
 | **Narrative voice break** | Sudden drop in brand status or tonal whiplash (parody opener, weak throwaway closer, stiff corporate B2B pitch inside an intimate or minimalist piece) | Copy or acting violates `POV & Narrative Voice` in `Narrative Lock` | `Root Producer` — rewrite offending line/card to match locked tonal distance or cut straight from visual peak to minimalist brand button |
 | **Narrative over-dramatization** | Clean `15s` tactile or design spot gets bogged down in melodramatic VO monologue or contrived character drama | Misapplying `60s+` character-drama tropes to a short sensory/object spot | `Root Producer` — switch to **Sensory / Object-Led** mode ([Narrative Structures](narrative-structures.md#1-four-protagonist-modes-narrative-works-without-actors)); carry `State Shift` strictly through optics, material physics, foley, and scale progression |
 
-## Blind Viewer Read Protocol (`R3` & `R4B` Pre-Dailies QC)
+## Blind Viewer Read examples
 
-Run inside fresh `reviewer-agent` (`fork_turns: "none"`, zero builder
-rationales):
+The [cold read](../SKILL.md#blind-viewer-read) separates what a viewer
+can infer from what the team intended. A useful note might read
+“I saw a lamp change finish. I thought the offer was the lamp itself
+until the final frame.”
 
-1. **Step 1 — Cold Read (before consulting builder notes):** Inspect
-   `stills_strip.png` + `animatic.mp4` (`R3`) or `draft_cut.mp4` + contact
-   sheets (`R4B`) as a first-time viewer with sound off first, then sound on.
-   Record in two plain lines:
-   - *Cold read:* what physically happens, what category/product this appears to
-     be, and what shifts from start to end.
-   - *Friction / confusion:* any object, gesture, cut, or text beat that caused
-     hesitation (`> 0.5s` to decode) or felt redundant.
-2. **Step 2 — Lock Audit (against `brief.md` + `Narrative Lock`):** Compare the
-   cold read against the 6 `Narrative Lock` invariants and each shot's
-   `Narrative job`:
-   - Flag **`FAIL` / `NARRATIVE_DEFECT`** when `Primary Misread Risk` actually
-     triggers, a proof-bearing object fails `0.1s` instant recognition, a
-     required causal turn disappears on mute, or an entire shot fails the
-     Deletion Test with zero narrative delta.
-   - Flag **`CONCERNS` / `NARRATIVE_DEFECT`** when pacing/pause room for
-     `2 + 2` feels slightly rushed or one line borders on over-explaining.
-   - Return **`PASS`** when meaning lands cleanly on first watch—even if the
-     reviewer personally might prefer a different aesthetic direction (**taste
-     belongs solely to the Director**).
+- `FAIL` if the wrong category wins, the visual proof disappears on
+  mute, a key object is unreadable or a shot adds no meaning.
+- `CONCERNS` if a pause feels slightly rushed or a line nearly explains
+  what the viewer already understands.
+- `PASS` if the intended meaning lands despite a difference in personal taste.

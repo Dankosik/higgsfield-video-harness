@@ -1,9 +1,7 @@
-# Narrative Structures & Pacing Patterns
+# Story patterns by runtime
 
-Concrete narrative blueprints across runtimes and video formats (commercials,
-brand films, product launches, narrative shorts, documentaries, and social
-cuts). Match structure strictly to runtime—never cram a 60s plot into 15s, and
-never stretch a 10s visual turn across 45s of filler.
+Examples for adapting the viewer's change of perspective to the time
+available. Shot counts and timing illustrate one possible edit.
 
 ## 1. Four Protagonist Modes (Narrative Works Without Actors)
 
@@ -21,7 +19,7 @@ Choose the mode that best carries the `State Shift` in `Narrative Lock`:
 ### `6s` Bumper / Social Hook (1 Turn Only)
 - **Budget:** 2–3 shots, 1 `BUT` turn, 0 secondary subplots.
 - **Spine:** `Setup (0–2s)` -> **`BUT`** `Visual turn / proof (2–4.5s)` -> `Button (4.5–6s)`.
-- **Rule:** One unmistakable `0.1s` silhouette or physical action carries the entire thought. Cut any intro card.
+- **Consideration:** One unmistakable `0.1s` silhouette or physical action carries the entire thought. Cut any intro card.
 
 ### `15s` Hero / Tactile Proof Spot (Setup -> Proof -> Resonance)
 - **Budget:** 3–4 shots, 1 clear `State Shift`, 1–2 `[PAUSE Ns]` holds (`>= 1.5s` each).
@@ -29,7 +27,7 @@ Choose the mode that best carries the `State Shift` in `Narrative Lock`:
   - `S01` (`hook` / `proof`): Intimate macro of brass clasp snapping shut on matte saddle leather (`0–5s`) -> **`THEREFORE`** viewer feels honest physical weight before seeing the full object.
   - `S02` (`escalation` / `proof`): Unhurried weighted lift onto wool shoulder (`5–10s`) -> **`THEREFORE`** material honesty converts into lived-in utility.
   - `S03` (`button` / `payoff`): Wide sunlit colonnade departure (`10–15s`) -> **`THEREFORE`** viewer exits with quiet heirloom poise rather than sales pressure.
-- **Rule:** Never force fake conflict or narrator melodrama into a `15s` sensory spot; let scale progression (`ECU -> MS -> WS`) and tactile sound carry the arc.
+- **Consideration:** Never force fake conflict or narrator melodrama into a `15s` sensory spot; let scale progression (`ECU -> MS -> WS`) and tactile sound carry the arc.
 
 ### `20–30s` Brand Launch / Commercial Arc (Tension -> Pivot -> Proof -> Precision -> Button)
 - **Budget:** 4–8 shots (or rhythmic montage block + 2–3 sustained hero shots).
@@ -39,14 +37,14 @@ Choose the mode that best carries the `State Shift` in `Narrative Lock`:
   - `14–18s` (`proof`): **`THEREFORE`** clutter collapses into 3 cohesive, real-life objects on calm stone ->
   - `18–21.5s` (`payoff`): **`BUT`** one subtle refinement swaps *only* one unmistakable object finish in a pixel-locked static frame ->
   - `21.5–24s` (`button`): **`THEREFORE`** direct hard cut onto minimalist brand wordmark with zero explanatory subtitle.
-- **Rule:** After the climax proof lands, cut straight to the button—never insert transitional filler (walking across a room, redundant second swap, or crutch closing line).
+- **Consideration:** After the climax proof lands, cut straight to the button—never insert transitional filler (walking across a room, redundant second swap, or crutch closing line).
 
 ### `45–90s+` Short Film / Founder Documentary / Brand Manifesto
 - **Budget:** 3 compact acts scaled to micro-cinema:
   - **Act I (`0–25%`):** Establish **Human Truth** and status quo (`Before`), ending on an observable inciting friction (`BUT`).
   - **Act II (`25–75%`):** Escalate through 2–3 causal attempts/contrasts (`THEREFORE` -> `BUT` -> `THEREFORE`), raising emotional or physical stakes rather than repeating the same beat in prettier locations.
   - **Act III (`75–100%`):** Irreversible **Turn**, observable physical **Payoff** (`After`), and an unhurried **Button** leaving the viewer with `2 + 2` resonance.
-- **Rule:** Every scene must answer *why now?* and flip at least one value charge (`doubt -> clarity`, `isolation -> connection`, `noise -> precision`), and every change of place or time is planned per [Scene Bridges](scene-bridges.md).
+- **Consideration:** Every scene must answer *why now?* and flip at least one value charge (`doubt -> clarity`, `isolation -> connection`, `noise -> precision`), and every change of place or time is planned per [Scene Bridges](scene-bridges.md).
 
 ## 3. Applying `BUT / THEREFORE`, `2 + 2`, and Kuleshov Cuts
 
