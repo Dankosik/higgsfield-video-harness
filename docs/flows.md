@@ -1,8 +1,9 @@
 # Production tracks
 
-At R0, choose the first matching track for the main deliverable. Use the
-request, footage and references. Describe the choice plainly. Ask only if
-competing interpretations change what the Director will receive.
+At R0, choose the first matching track for the main deliverable from the
+request, footage and references. Explain it plainly. Ask only if competing
+interpretations change what the Director will receive. The track sets
+production constraints. Choose the first useful proof for this project.
 
 | Main goal | `production_track` | Worker guidance |
 | --- | --- | --- |
@@ -11,19 +12,27 @@ competing interpretations change what the Director will receive.
 | Combine filmed or generated visuals with editable UI, type or graphics | `hybrid_motion_launch` | [Motion graphics](../.agents/skills/hybrid-motion-graphics/SKILL.md) |
 | Test social ad angles in static and vertical formats | `performance_ads` | [Performance ads](../.agents/skills/performance-ads/SKILL.md) |
 | Produce a faceless episode or repurpose long footage | `youtube_and_clipping` | [YouTube and clipping](../.agents/skills/youtube-clipping/SKILL.md) |
-| Build a commercial, promo or narrative film from scratch | `scratch_cinema` | [Campaign workflow](workflow.md) |
+| Create a spot, music video, animation or narrative film from scratch | `scratch_cinema` | [Campaign workflow](workflow.md) |
 
 The Producer sets the track in the brief. The worker mirrors it in the
-shotlist and loads the relevant guidance. Bring these choices to the
-Director before dependent work.
+shotlist. Resolve the relevant decisions with the Director before dependent
+work. Follow the [campaign workflow](workflow.md) throughout.
 
-- For a live-action rewrite the take replaces R2–R3 casting and stills.
-  Agree what may change and preserve the performance.
-- For effects settle blocking and scale before motion spend.
-- For hybrid work confirm layout, palette and product geometry first.
-- For ad tests choose the buyer question and verify claims with the crew.
-- For episodes confirm research, script, look, narrator and references.
-  For a clips batch seek approval on a preview before the rest.
+- **Live-action rewrite** — Agree what may change. The supplied take
+  replaces R2–R3 casting and stills. Compare the most fragile gesture,
+  speech and untouched areas with the original.
+- **Effects** — Settle blocking, scale and contact before motion spend.
+  Test a difficult interaction against its surroundings before detailing a set.
+- **Hybrid** — Confirm layout, palette and product geometry. Try the
+  decisive screen change at viewing size with the planned sound.
+- **Ad tests** — Choose the buyer question and verify claims with the crew.
+  Separate a creative judgment from measured campaign performance.
+- **Episodes or clips** — Confirm research, script, look, narrator and
+  references for an episode. Check a clip against its source meaning
+  and get approval on one preview before the batch.
+- **From scratch** — A spot might start with product proof, a drama with
+  two actors' reactions, a music video with a phrase and movement, or
+  animation with edited sketches and temporary voices.
 
 After activation, change the track only on an explicit Director request recorded
 in `taste-log.md`. Every track retains the [studio boundaries](../AGENTS.md),

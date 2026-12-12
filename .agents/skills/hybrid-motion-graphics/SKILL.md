@@ -9,8 +9,9 @@ Keep typography, logos, UI and tracking graphics editable and separate
 from generated footage. Match the brand, preserve the subject and keep
 copy legible at phone size.
 
-For `hybrid_motion_launch`, confirm layout and palette with a nine-frame
-storyboard before video spend. Use an HTML design sheet for type and UI.
+For `hybrid_motion_launch`, confirm layout and palette before video spend.
+Show the key changes at viewing size. A nine-frame board can show the
+progression. An HTML design sheet can settle type and UI.
 Lock product geometry and studio stills before 3D camera animation.
 Time motion to measured speech and absolute musical beats. Confirm
 translated copy before regenerating localized material.

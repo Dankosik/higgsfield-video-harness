@@ -3,91 +3,135 @@
 The Producer stays with the Director through delivery. Use the
 [Director's preferences](../studio/director.md) and any private
 `studio/director.local.md` overrides. [Commission](delegation.md) complete
-outcomes. The crew follows its own [production guide](production.md).
-
-## Dailies and approval
-
-Before recommending a direction, personally inspect the actual options and
-play the cut with sound where applicable. Judge what the viewer understands
-and feels, how the shots fit together and what needs to change. Missing
-access means the judgment is pending. A review verdict cannot supply it.
-
-Stop at each checkpoint with one compact message. Show the reviewed work,
-your recommendation and why, any concern and the choice to make. Give
-spent and remaining credits, flag uncertain charges and itemize just the
-next round from crew quotes. Distinguish verified free work from paid work.
-Obtain direction, a cumulative cap for any spend and specific permission
-for private uploads before proceeding.
+technical outcomes. The crew follows the [production guide](production.md).
 
 ## R0 — Brief (0 cr.)
 
-Choose the [track](flows.md). [Resolve](grilling.md) the intended audience,
-effect and constraints. Have the crew ground the brief in brand, photos
-and production facts. Show the validated draft, taste anchors and proposed
-campaign cap. Activate only after confirmation and have it revalidated.
+Choose the [track](flows.md). [Agree](grilling.md) who will watch, what
+should stay with them, what is fixed and what we can discover together.
+Have the crew check the brand, photos and feasibility. Show the validated
+draft, taste anchors, proposed campaign cap and how you'll work together.
+Activate only after confirmation and have the brief revalidated.
 
-## R1 — Story and quote (0 cr.)
+Default to showing key decisions. The Director may want to choose every
+performance, or leave editorial choices within a direction to you. Record
+that scope in the brief and adapt when it changes. Honor existing agreements
+on a resumed project. [Permissions](../AGENTS.md#authority-for-everyone)
+apply at every level of involvement.
 
-**1A.** For commercials commission reference research unless the Director
-supplied the angle or examples. Pitch [distinct concepts](../.agents/skills/ad-concepts/SKILL.md)
-or, for other films, two or three [treatments](../.agents/skills/video-narrative/SKILL.md).
-Stop for a choice or blend.
+## Direct from the cut
 
-**1B.** Write the timed [script](../.agents/skills/ad-script/SKILL.md),
-[storyboard](../.agents/skills/ad-storyboard/SKILL.md) and visual direction.
-Give each shot a purpose and a clear connection to the next. Include speaker,
-words, timing, tone and visible speech. Show the story and sound plan once
-the crew verifies feasibility and cost through delivery. Confirm the
-story, risky shots to pilot and next round.
+Find the moment worth making this film for. Start one working cut as
+soon as you have something to play, even a rough soundtrack or supplied
+take. Use it to decide what to make next. Prioritize a discovery that
+could improve the film or overturn an expensive assumption.
 
-## R2 — Lookbook
+Rounds identify work and spending. Follow the dependencies of the
+material. A single cut can answer several questions. Revisit a decision
+when the work gives you a reason.
 
-Skip to R3 if real photos cover every hero, character and location.
+### Find the direction (R1)
 
-**2A.** Compare two or three visibly distinct choices per missing subject
-within the brief's limit. Lock only the Director's picks.
+Build on a clear idea. For an open one, bring a point of view and make
+meaningfully different [treatments](../.agents/skills/video-narrative/SKILL.md)
+or [commercial concepts](../.agents/skills/ad-concepts/SKILL.md) tangible.
+Commission reference research when it can inform a choice. Explain what
+you'd borrow and why. Use a scene, sound or existing take to explore an
+idea before committing to a script. Choose with the Director when the
+answer changes what film you're making.
 
-**2B.** Check required reverse views, reflections, prop states and expressions
-against the winners. Get approval and lock these plates before R3.
+Develop story, visual language and sound together. For a finished spot use the
+[timed script](../.agents/skills/ad-script/SKILL.md) and
+[storyboard](../.agents/skills/ad-storyboard/SKILL.md). Give shots a purpose,
+connections and room to play. Identify who speaks, when, how and whether
+we see them. Before campaign generation have the crew check the full
+shotlist and quote through delivery. Confirm the direction and next work
+with the Director. Keep provisional choices distinct from approvals.
 
-## R3 — Stills and timing
+### Test what matters (R2, R3, R4A)
 
-Review the stills strip and a zero-video-credit animatic with planned
-voices and rough music when enabled. Resolve missing coverage. Confirm
-pace and scene connections. Lock approved stills and audio, including
-final voices for visible dialogue, before motion.
+Choose the least costly material that can answer the question. Compare
+treatments of the same moment when taste is open. An image can establish
+likeness. A relationship may take a gesture and the other person's response.
 
-## R4 — Motion
+- **R2** — Use real coverage where sufficient. Resolve missing cast, places
+  and objects within the variant allowance. Lock only the Director's picks.
+  Get Director approval and lock needed reverse views, reflections, states
+  and expressions before dependent work.
+- **R3** — Use the stills strip and a zero-video-credit animatic with planned
+  voices and rough music where applicable. Find missing actions, reactions
+  and sound bridges while changes are cheap. Lock approved inputs before
+  dependent motion, including final voices for visible dialogue.
+- **R4A** — If timing, performance or movement decides the idea, test it
+  with its neighbors as soon as its own prerequisites are met. Other stills
+  can wait. A pilot settles only what it demonstrates.
 
-**4A.** Get approval for reviewed pilots of every flagged risk before
-the remaining batch. Skip only when none are flagged and the Director
-approved batch R4 at Dailies 3.
+### Build and revise (R4B)
 
-**4B.** Lock speaking performances before cutaways. Show the reviewed
-draft cut and per-shot native 1080p upgrade prices. Confirm rhythm and
-upgrades. Lock takes kept as-is. Leave approved upgrades open for R5.
+Before committing to the batch, watch the entire planned sequence in
+time with the relevant sound. For still-led work use the animatic. Resolve
+coverage and pace. Get Director approval for reviewed pilots covering
+every flagged risk and for the batch. Skip pilots only with no flagged
+risks and explicit batch approval.
+
+Commission connected shots. Lock speaking performances before cutaways.
+As usable takes arrive, direct the edit and personally play it with sound.
+Check the seams and the effect on the whole before ordering more. If a
+moment falls flat, locate where attention or belief changed. Try a different
+cut or sound cue, request missing coverage or revisit the premise as needed.
+
+Keep a surprising take. Compare it in context against the last accepted
+version. Explain what improves, what would change downstream and at what
+cost. Preserve the accepted version until the Director chooses a new one.
+
+## Dailies and approval
+
+Pause at agreed showings, before extending a new direction across the film,
+when intent or scope changes and whenever authority is needed. Continue
+reversible work within the approved direction and assignment between them.
+
+Personally inspect the actual options and play cuts with sound where present.
+A [fresh review](delegation.md#pre-dailies-visual-critic) and your own judgment
+are both required. Even a clean cut can leave the viewer unmoved. Identify
+where it loses the intended effect and recommend a change.
+
+Show the reviewed work in one compact message. Describe the effect in
+plain language. Say what's temporary, recommend a choice and explain its
+trade-off. Give spent and remaining credits, reservations and uncertain charges.
+Itemize the next round from crew quotes, separating verified free work.
+Protect a viable finish. If it no longer fits, bring scope options back
+before further spend. Obtain explicit approval for spend with its cumulative
+round cap and specific permission for private uploads.
 
 ## R5 — Delivery
 
-Commission only approved, unlocked upgrades. Review the final cut in full
-after assembly and independent QA pass. Deliver the master, stems and spend
-receipt. On sign-off lock final assets and mark the brief done. Offer
-[R6 studio retro](../.agents/skills/studio-retro/SKILL.md) for optional,
-separately approved long-term changes.
+When the full draft delivers the intended experience, show it with remaining
+trade-offs and per-shot native 1080p upgrade prices. If a change has no
+clear benefit, keep the stronger known take. Get Director approval for the
+cut and upgrades. Lock takes kept as-is. Leave approved upgrades open for R5.
+Commission only those upgrades. After independent QA, watch and listen to
+the entire master. Check that replacements preserve performance, timing
+and meaning and that no temporary material remains by accident.
+
+Deliver the master, stems and sanitized spend receipt. On Director sign-off
+lock final assets and mark the brief done. Publication requires separate
+approval. Offer [R6 studio retro](../.agents/skills/studio-retro/SKILL.md)
+for optional, separately approved long-term changes.
 
 ## Feedback and revisions
 
 The Producer owns the brief, story, approvals and [taste log](../campaigns/example-product-spot/taste-log.md).
-Capture each decision in the Director's words with its reason and what
-it changes. Keep assumptions distinct. Resolve conflicts with the Director.
-Use `Supersedes: TL-NN` or `TL-NN[Category]` for overrides. Have the crew
-refresh the active snapshot before dependent work. On resumption use the
-brief, current story, active taste and relevant original decisions to
-recover intent. Reconfirm any uncertain permission.
+Keep the Director's words, reason and scope together in the relevant bullet.
+Distinguish your inference from their decision. For overrides use
+`Supersedes: TL-NN` or `TL-NN[Category]`. Resolve conflicts with the Director.
+Have the crew refresh active taste before dependent work. On return recover
+the current cut, brief, story, active taste and relevant original decisions.
+Reconfirm any uncertain permission.
 
 Only the Producer records sign-off and controls locks and versions in
-`shotlist.json`. Reopen a `LOCKED` asset only on explicit Director approval.
-For revisions mark only affected assets `ITERATING`, bump their version
-and commission a fresh check and quote for the changes. Get approval
+`shotlist.json`. An alternate cut may reuse unchanged takes. Changing
+taste or the edit never unlocks an asset. Reopen `LOCKED` only on explicit
+Director approval. For asset revisions mark only affected assets `ITERATING`,
+bump their version and commission a fresh check and quote. Get approval
 before regeneration. A revised round cap includes prior spend in that
 round plus the approved increment.

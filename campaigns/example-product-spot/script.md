@@ -35,6 +35,6 @@
 
 ## Mute test
 
-- **Visual-only read:** Stripped of all audio and with zero explanatory cards, a muted viewer immediately sees genuine matte full-grain leather grain, crisp espresso saddle stitching, a solid brushed-brass clasp locking cleanly shut, and the subtle blind-debossed `NORD ATELIER` mark (`0:00-0:05`). In `0:05-0:10`, physical lift mechanics prove real packed weight and structured soft-slouch durability without plastic stiffness. In `0:10-0:15`, the Warm Saddle Tan weekender anchors the calm Scandinavian architectural departure as the closing **button**. The **single-minded proposition** is fully proven by camera-observable beats `0:00-0:05` (tactile material honesty + brass mechanics + debossed mark) and `0:05-0:10` (weighted load-bearing leather craft).
+- **Intended visual read:** In the opening five seconds, the viewer sees the leather grain, stitching, brass clasp closing and small maker's mark. The lift should reveal a real load and the first step should feel effortless. The wide departure gives the viewer time to feel that ease.
 - **Audio-only layer:** Mechanical brass click, leather tension creak, wool coat rustle, resonant stone-hall footsteps, and restrained solo cello/felt-piano resonance enrich physical intimacy without carrying any claim absent from picture.
-- **Verdict: PASS**
+- **Verdict: PASS** for the planned visual beats. Verify the lift and stride on muted playback before relying on them.
