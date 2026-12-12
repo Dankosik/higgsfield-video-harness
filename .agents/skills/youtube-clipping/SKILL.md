@@ -1,6 +1,6 @@
 ---
 name: youtube-clipping
-description: "YouTube and Shorts. Use when producing a faceless episode, packaging it or cutting vertical clips from existing footage."
+description: "Production worker. Use for faceless episodes, packaging or vertical cuts from existing footage."
 ---
 
 # YouTube and clipping

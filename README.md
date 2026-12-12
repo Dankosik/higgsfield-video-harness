@@ -30,7 +30,7 @@
 
 Turn a plain-English idea (and optional product photos) into a multi-shot, broadcast-ready **1080p AI commercial or short film**—without wasting credits on random video rolls.
 
-You act as the **Creative Director**: pick among real visual options (`A / B / C`), react in everyday language (*"cooler morning light, matte leather instead of glossy, hold shot 2 longer"*), and approve each round's exact credit quote. A coordinated **multi-agent crew** handles ad concepts, scripts, storyboards, lookbooks, zero-video-credit animatics, model routing, visual QC, and FFmpeg mastering.
+You are the **Director**. Compare real options, describe what feels right and approve each round's spending. Your **Producer** writes the story, watches the cuts and remembers why you chose them. Technical work stays in separate crew threads.
 
 ---
 
@@ -63,7 +63,7 @@ Generating a single AI clip is easy. Directing a coherent **multi-shot commercia
 
 ## How It Works
 
-Great commercials come from **emergent visual taste**, not giant upfront prompt walls. You never have to write camera jargon, CLI flags, or UUID wiring—you react to real pictures, rough cuts, and transparent credit tickets at six checkpoints:
+You direct the film by reacting to real pictures, rough cuts and credit quotes at six checkpoints.
 
 ```mermaid
 flowchart LR
@@ -95,10 +95,10 @@ flowchart LR
 
 ### What Every Dailies Checkpoint Includes
 
-At the end of each round, the crew stops and sends you one compact **Dailies Packet** (auto-opened on macOS when `Auto-open dailies: true`):
+At the end of each round, the Producer stops and sends you one compact **Dailies Packet** (auto-opened on macOS when `Auto-open dailies: true`):
 
 1. **What to inspect** — one visual board or playable video (`lookbook.png`, `stills_strip.png` + `animatic.mp4`, pilot clip, `draft_cut.mp4`, or `master.mp4`).
-2. **Filtered internally** — a single plain sentence noting defects caught before you saw the cut (or any borderline trade-off worth your call).
+2. **Editorial judgment** — what works on screen and any remaining concern worth your call.
 3. **Creative decision** — a clear recommendation or distinct options you can choose or blend.
 4. **Next-round Cost Ticket** — credits spent so far, remaining `Campaign cap`, exact live quote for the **next single round only**, and the proposed round cap.
 
@@ -110,7 +110,7 @@ Need to tweak just one shot? Approved shots stay **`LOCKED`** (`0 cr.`), only th
 
 ### Prerequisites
 
-- **An AI coding agent** that reads `AGENTS.md` / `.agents/skills/` and runs shell commands — **Claude Code**, **OpenAI Codex**, **Cursor**, **Antigravity**, **OpenCode**, **Gemini CLI**, etc. *(ready-to-use Codex multi-agent presets are also bundled in [`.codex/config.toml`](.codex/config.toml) and [`.agents/roles/`](.agents/roles))*
+- **An agent environment** with fresh subagent threads, shared project files and tools to inspect images and play video with audio. See [compatibility](#which-ai-coding-agents-work-with-this-harness).
 - **[Higgsfield CLI](https://higgsfield.ai/)** — installed and authenticated (`higgsfield account status`)
 - **FFmpeg & ffprobe** — e.g. `brew install ffmpeg` (macOS) or `sudo apt install ffmpeg` (Linux)
 - **Python 3.11+** — standard library only (no `pip install` required)
@@ -144,7 +144,7 @@ campaigns/<YYYY-MM-DD>-my-product-spot/media/references/
 
 ### 3. Open your coding agent and start directing
 
-Open the repository root in **Claude Code**, **Codex**, **Cursor**, **Antigravity**, or any CLI-capable coding agent, and describe the **viewer feeling and goal**—no prompt engineering required:
+Open the repository root in your agent environment and describe what you want the viewer to feel or do.
 
 ```text
 Let's create a 15-second homepage hero commercial for our new ceramic pour-over kettle.
@@ -208,16 +208,27 @@ The harness does not hardcode one model for every job. It checks **live Higgsfie
 
 ## Multi-Agent Architecture
 
-The [studio rules](AGENTS.md) define who can approve work and spend credits. Each [skill](.agents/skills) describes the result for a particular task and links to examples and technical references. The [Codex configuration](.codex/config.toml) and [role definitions](.agents/roles) cover delegation and review.
+The [Producer](AGENTS.md) stays with you throughout the film. They write the
+script, set the visual direction and commission results such as three versions
+of a lonely kitchen scene in cold morning light. They judge the actual work,
+direct revisions and record your decisions and reasons in the taste log.
 
-### 4 Specialized Roles ([`.agents/roles/`](.agents/roles))
+- A fresh [worker](.codex/agents/worker-agent.toml) takes the outcome through
+  research, quotes, production, recovery and verification within its authority.
+  It returns the result, cost, material limits and any decision needed.
+  Detailed traces stay with the work.
+- A separate [reviewer](.codex/agents/reviewer-agent.toml) inspects the actual
+  media and proof read-only. The Producer routes the verdict to the worker
+  for logging and repair. Changed work gets fresh review.
 
-| Role | Access | Responsibility |
-| --- | --- | --- |
-| **`evidence-agent`** | Read-only | Queries live Higgsfield schemas, `generate cost`, account balance, brand profiles, local photos, and `receipts.jsonl` |
-| **`specialist-agent`** | Read-only | Develops `Narrative Lock` arcs, swap-tested concepts, 3-column scripts, continuity-locked storyboards, modern DiT prompts, and anti-IP rewrites |
-| **`worker-agent`** | Disjoint write scope | Executes one Lookbook entity, still, video shot, audio stem, or assembly unit via `hf_guard.py` (CLI + `log-web`), `qa_media.py`, and `assemble.sh` |
-| **`reviewer-agent`** | Fresh read-only | Inspects images, playback and QA reports against the brief and approved choices. The Root Producer logs the verdict. |
+The [handoff](docs/delegation.md) works with direct children of the Producer.
+No nested agents or shared chat history are required. Independent QA, editorial
+judgment and your approval each serve a distinct purpose.
+
+For existing integrations, new `qa_media.py log-review` passes require
+`--reviewer-id` and campaign source files. R4 and R5 also require explicit
+`--playback-reviewed` alongside the [media evidence](.agents/skills/video-qa/SKILL.md).
+Older logs remain readable.
 
 ### 18 Bundled Skills ([`.agents/skills/`](.agents/skills))
 
@@ -244,7 +255,8 @@ Run `make help` at any time to list every target:
 | `make memory-lint` | Enforce line caps, ACE engine-memory staleness (`60d`), SIM evolution schema, snapshot freshness, and `review-log.jsonl` validity |
 | `make retro-harvest CAMPAIGN=<slug>` | Mine `receipts.jsonl` (CLI + Web Unlimited), `qc/review-log.jsonl`, prompt churn, and `Supersedes` flips for `R6` `studio-retro` |
 | `make memory-search Q="<terms>"` | Instant BM25 full-text search (stdlib SQLite FTS5) across `studio/`, `brands/`, and `campaigns/` |
-| `make budget-status CAMPAIGN=<slug>` | Show spent vs. remaining `Campaign cap`, active reservations, Web Unlimited runs, and per-round spend from `receipts.jsonl` |
+| `make budget-status CAMPAIGN=<slug>` | Detailed ledger, reservations, Web runs, per-round and per-asset totals |
+| `python3 scripts/hf_guard.py status --campaign campaigns/<slug> --summary` | Campaign totals only. Separates provider-reported costs, unverified charges (including older receipts) and reservations. The remaining cap accounts for all three. |
 | `make lookbook FILES="a.png b.png" OUT=<out.png>` | Stitch images into a labeled `A / B / C` Lookbook or `stills_strip.png` Dailies board |
 | `make slice-grid FILE=<sheet.png> OUT_DIR=<dir>` | Split a `2x2` or `3x3` multi-angle sheet (`nano_banana_2_shots`) into standalone PNG tiles before upload |
 | `make animatic CAMPAIGN=<slug>` | Build a `0`-video-credit playable `animatic.mp4` from approved stills + VO + rough music |
@@ -268,11 +280,12 @@ Core mechanical scripts under [`scripts/`](scripts):
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Always-loaded studio rules, guardrails, and context pointers for coding agents |
 | [`docs/workflow.md`](docs/workflow.md) | Complete `R0`–`R5` feedback loop, Dailies Packet format, Taste Memory, and budget/lock invariants |
-| [`docs/delegation.md`](docs/delegation.md) | Role handoffs, independent review and retry recovery |
+| [`docs/delegation.md`](docs/delegation.md) | Fresh dispatch, compact handoffs and independent review |
+| [`docs/production.md`](docs/production.md) | Worker responsibilities, technical deliverables and recovery |
 | [`docs/grilling.md`](docs/grilling.md) | Meaning-only alignment and comparative taste-fork interview protocol |
 | [`docs/ad-craft-glossary.md`](docs/ad-craft-glossary.md) | Shared vocabulary across the 4 commercial craft skills (`swap test`, `mute test`, `Continuity Lock`, `test-take check`) |
 | [`docs/writing-for-agents.md`](docs/writing-for-agents.md) | Authoring rules for keeping `AGENTS.md`, skills, and roles minimal and mechanically verified |
-| [`.agents/`](.agents) & [`.codex/config.toml`](.codex/config.toml) | 4 agent role definitions, 18 portable Agent Skills, model benchmarks, and bundled Codex + Higgsfield MCP config |
+| [`.agents/`](.agents) and [`.codex/`](.codex) | Skills, references, native roles and Codex + Higgsfield MCP configuration |
 | [`studio/`](studio) | Long-term studio memory: Director preferences (`director.md`), ACE model playbook (`engine-memory.md`), and SIM harness evolution log (`evolution-log.md`) |
 | [`scripts/`](scripts) & [`tests/`](tests) | Mechanical spend/QA/memory/retro/assembly scripts and stdlib `unittest` suite |
 | [`brands/example-brand/`](brands/example-brand) | Example reusable brand identity and graduated taste memory |
@@ -295,7 +308,7 @@ Yes. Because Higgsfield's Unlimited (`0 cr.`) toggle applies only in the `higgsf
 Yes. Every `make assemble` export writes unbaked tracks to `media/exports/stems/` (`video_only.mp4`, `diegetic.wav`, `vo.wav`, `music.wav`) alongside normalized clips. Pure FFmpeg handles standard cuts and mastering by default; when a brief calls for animated kinetic typography, captions, or crisp UI overlays, the workflow hands off cleanly to Remotion.
 
 ### Which AI coding agents work with this harness?
-Any CLI-capable coding agent—including **Claude Code**, **OpenAI Codex**, **Cursor**, **Antigravity**, **OpenCode**, and **Gemini CLI**. The entire workflow lives in standard [`AGENTS.md`](AGENTS.md), portable Agent Skills (`.agents/skills/*/SKILL.md`), `Makefile`, and pure Python/FFmpeg scripts (`hf_guard.py`, `qa_media.py`, `assemble.sh`), plus the Higgsfield MCP endpoint (`https://mcp.higgsfield.ai/mcp`). Native Codex Multi-Agent V2 presets are included out of the box in `.codex/config.toml` and `.agents/roles/`, and any other agent with subagents can map the same 4 role prompts directly.
+The [Codex project configuration](.codex/config.toml) uses [native subagents](https://developers.openai.com/codex/subagents/). Open the trusted project in a new session. Clients without role selection can give a fresh agent the [role file](.codex/agents) as its brief. Check that the host supports fresh contexts, tool access and actual playback. Role instructions govern behavior within the session's permissions. They do not create a separate security sandbox or filter messages automatically. If a capability is missing, the Producer can still develop the story and must flag any blocked production or review.
 
 ### Why are generated images and videos not committed to Git?
 `.gitignore` automatically excludes `campaigns/*/media/` and heavy `.mp4`/`.wav`/`.png` outputs so your repository stays lightweight and reviewable while keeping every brief, script, storyboard, prompt, taste log, shotlist, and credit receipt (`receipts.jsonl`) version-controlled.

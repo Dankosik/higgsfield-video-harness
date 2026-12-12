@@ -14,7 +14,7 @@ These examples use 5-second Ultra plan quotes from November 2026.
 Choose a route compatible with the approved take and live schema.
 The example prices cannot establish today's cost.
 
-1. **If** the target engine has an active **`Unlimited` (`0 cr.`)** toggle on `higgsfield.ai` whose **Generate CTA flips to `Unlimited` (`0 cr.`)** (badges alone may redirect monthly plans to `/market` paywalls) and queue latency fits the round → **Path 1 (Web `Unlimited`)**: generate via the `browser` subagent (`0 cr.`), download, probe with `qa_media.py`, and ingest.
+1. **If** the target engine has an active **`Unlimited` (`0 cr.`)** toggle on `higgsfield.ai` whose **Generate CTA flips to `Unlimited` (`0 cr.`)** (badges alone may redirect monthly plans to `/market` paywalls) and queue latency fits the round → **Path 1 (Web `Unlimited`)**: the worker generates in the browser, logs the receipt, downloads, probes and ingests the result.
 2. **If** the shot requires **irreplaceable acting/mirror/VFX timing** that must transfer 1:1 from draft to final → **Path 2 (Latent Escalation)**:
    - `R4`: `seedance_2_5 --mode omni_reference --draft true` (`15 cr.`).
    - `R5`: `seedance_2_5 --mode omni_reference --draft_job_id <draft_job_id> --start_image <still_uuid> [--image_references ...] --resolution 1080p --bitrate_mode high` (`80 cr.`).
@@ -54,7 +54,7 @@ for required evidence and independent review.
    ```bash
    python3 scripts/qa_media.py batch campaigns/<slug>/media/shots/<r5_clips...> --strict --json
    ```
-   Verify `ok == true` (zero `non_standard_dimensions` like `1918×1080` or `1278×720`, zero `resolution_mismatch` / `fps_mismatch`), inspect any `hf_sharpness_outlier` (`> 1.5×` clean median) or `low_video_bitrate` (`< 1800 kbps`) warnings, and spawn a fresh `reviewer-agent` (`fork_turns: "none"`) with **both** `_r5_sheet.png`, `_r5_crops.png`, and the `batch` JSON via `view_image`.
+   Verify `ok == true` (zero `non_standard_dimensions` like `1918×1080` or `1278×720`, zero `resolution_mismatch` / `fps_mismatch`), inspect any `hf_sharpness_outlier` (`> 1.5×` clean median) or `low_video_bitrate` (`< 1800 kbps`) warnings, and include the sheet, crops and batch JSON in the [independent review](../../../../docs/delegation.md#pre-dailies-visual-critic).
 5. **Deterministic failure recovery (do not guess):**
    - **Halos, ringing, muddy/plastic face, color blotches, or `hf_sharpness_outlier` on an upscaled clip:** **Abort upscaling immediately**—never retry the same upscaler with another preset. Re-route the shot to Path 2 (`seedance_2_5 --draft_job_id`), Path 3 (native `1080p` `kling4_0`/`wan3_0`), or Path 4 (`kling4_0 --mode video-edit`).
    - **`non_standard_dimensions` (`1918×1080`) or `fps_mismatch` (`30fps` in `24fps` cut):** Regenerate natively at `1920×1080` matching `fps_target` instead of letting `assemble.sh` pad or drop frames.

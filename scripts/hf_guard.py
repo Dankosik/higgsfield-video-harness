@@ -2791,6 +2791,8 @@ def _cmd_run(args: argparse.Namespace, extra_args: list[str]) -> int:
         "job_id": job_id,
         "status": status,
         "estimated_credits": _clean_num(estimated_credits),
+        # actual_credits historically falls back to the quote on completion.
+        "credits_reported": reported_credits is not None and status not in IN_FLIGHT_STATUSES,
         "actual_credits": _clean_num(actual_credits) if actual_credits is not None else None,
         "credits": _clean_num(recorded_credits),
         "url": media_url,
@@ -2848,7 +2850,9 @@ def _cmd_status(args: argparse.Namespace) -> int:
             "error_code": "brief_not_found",
             "message": f"brief.md not found in {campaign_dir}",
         }
-        if args.as_json:
+        if args.summary:
+            print(json.dumps({"ok": False, "error_code": err["error_code"]}))
+        elif args.as_json:
             print(json.dumps(err, indent=2))
         else:
             print(f"ERROR: {err['message']}", file=sys.stderr)
@@ -2863,7 +2867,9 @@ def _cmd_status(args: argparse.Namespace) -> int:
             "error_code": "corrupt_receipts",
             "message": str(exc),
         }
-        if args.as_json:
+        if args.summary:
+            print(json.dumps({"ok": False, "error_code": err["error_code"]}))
+        elif args.as_json:
             print(json.dumps(err, indent=2))
         else:
             print(f"ERROR: {err['message']}", file=sys.stderr)
@@ -2885,6 +2891,31 @@ def _cmd_status(args: argparse.Namespace) -> int:
     remaining_campaign = (
         _clean_num(campaign_cap - total_spent) if campaign_cap is not None else None
     )
+
+    if args.summary:
+        # Use the same collapsed journal and cap arithmetic as the detailed report.
+        # Older receipts cannot distinguish quotes from provider-reported costs.
+        reported = unverified = 0.0
+        unverified_jobs = 0
+        for rec in collapsed:
+            if str(rec.get("status") or "").lower() in IN_FLIGHT_STATUSES:
+                continue
+            if rec.get("credits_reported") is True:
+                reported += _effective_credits(rec)
+            elif _counts_as_attempt(rec):
+                unverified += _effective_credits(rec)
+                unverified_jobs += 1
+        summary = {
+            "ok": True,
+            "campaign_cap": campaign_cap,
+            "reported_credits": _clean_num(reported),
+            "unverified_credits": _clean_num(unverified),
+            "unverified_jobs": unverified_jobs,
+            "active_reserved": _clean_num(active_reserved),
+            "remaining_campaign": remaining_campaign,
+        }
+        print(json.dumps(summary))
+        return 0
 
     shots_summary: dict[str, dict[str, Any]] = {}
     for rec in collapsed:
@@ -3168,6 +3199,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     st.add_argument("--campaign", required=True, help="Campaign directory.")
     st.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON summary.")
+    st.add_argument(
+        "--summary", action="store_true",
+        help="Emit only campaign credit totals as JSON, separating unverified charges and reservations.",
+    )
 
     return parser
 

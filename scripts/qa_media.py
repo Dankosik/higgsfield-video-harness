@@ -2590,7 +2590,12 @@ def build_parser() -> argparse.ArgumentParser:
     lr.add_argument("--qa-report", default=None, help="Path to qa_media.py JSON report (required for R4/R5 PASS).")
     lr.add_argument("--sheet", default=None, help="Path to inspected 3x2 contact sheet/grid (required for R4/R5 PASS).")
     lr.add_argument("--crops", default=None, help="Path to inspected 1:1 crop strip (required for R5 PASS).")
-    lr.add_argument("--reviewer-id", default=None, help="Optional fresh reviewer-agent conversation/lane ID.")
+    lr.add_argument("--reviewer-id", default=None, help="Fresh reviewer identity (required for PASS).")
+    lr.add_argument(
+        "--playback-reviewed",
+        action="store_true",
+        help="Reviewer explicitly confirmed moving playback with sound where present (required for R4/R5 PASS).",
+    )
     lr.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON confirmation.")
 
     return parser
@@ -2622,6 +2627,7 @@ def append_review_log(
     sheet: str | None = None,
     crops: str | None = None,
     reviewer_id: str | None = None,
+    playback_reviewed: bool = False,
 ) -> dict[str, Any]:
     """Validate and atomically append a structured Visual Critic review event to qc/review-log.jsonl."""
     if not campaign_dir.is_dir():
@@ -2636,7 +2642,7 @@ def append_review_log(
     if not asset_clean:
         raise ValueError("--asset must be non-empty")
 
-    # Fail-closed proof gate: R4/R5 PASS requires an existing qa_media.py report; R5 PASS also requires 1:1 crops.
+    # File checks complement the independent reviewer's playback confirmation.
     def _resolve_proof(raw_p: str | None) -> Path | None:
         if not raw_p or not raw_p.strip():
             return None
@@ -2647,7 +2653,8 @@ def append_review_log(
             return campaign_dir / p
         return None
 
-    if verdict == "PASS" and round_name in ("R4", "R4A", "R4B", "R5"):
+    video_round = round_name in ("R4", "R4A", "R4B", "R5")
+    if verdict == "PASS" and video_round:
         if _resolve_proof(qa_report) is None:
             raise ValueError(
                 f"REVIEW_HANDOFF_INVALID: {round_name} PASS requires --qa-report pointing to an existing qa_media.py JSON file"
@@ -2661,6 +2668,17 @@ def append_review_log(
             raise ValueError(
                 "REVIEW_HANDOFF_INVALID: R5 PASS requires --crops pointing to an existing 1:1 native crop strip PNG"
             )
+
+    if verdict == "PASS":
+        if not reviewer_id or not reviewer_id.strip():
+            raise ValueError("REVIEW_HANDOFF_INVALID: PASS requires --reviewer-id")
+        if video_round and not playback_reviewed:
+            raise ValueError("REVIEW_HANDOFF_INVALID: video PASS requires explicit --playback-reviewed")
+        for name in ("brief.md", "shotlist.json"):
+            if not (campaign_dir / name).is_file():
+                raise ValueError(f"REVIEW_HANDOFF_INVALID: PASS requires {name}")
+        if not any((campaign_dir / name).is_file() for name in ("taste-active.md", "taste-log.md")):
+            raise ValueError("REVIEW_HANDOFF_INVALID: PASS requires taste-active.md or taste-log.md")
 
     resolved_defect = defect_class
     if resolved_defect is None:
@@ -2700,6 +2718,8 @@ def append_review_log(
     }
     if reviewer_id and reviewer_id.strip():
         record["reviewer_id"] = reviewer_id.strip()
+    if playback_reviewed:
+        record["playback_reviewed"] = True
 
     with _review_log_lock(qc_dir):
         if log_path.is_file():
@@ -2778,6 +2798,7 @@ def main(argv: list[str] | None = None) -> int:
                 sheet=args.sheet,
                 crops=args.crops,
                 reviewer_id=args.reviewer_id,
+                playback_reviewed=args.playback_reviewed,
             )
         except (FileNotFoundError, ValueError, RuntimeError) as exc:
             if args.as_json:

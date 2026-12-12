@@ -130,9 +130,9 @@ def _render_taste_log_template(slug: str, brand: str | None, has_brand_taste: bo
         "\n"
         f"{seed_line}"
         "\n"
-        "Director decisions and reasons, one `### TL-<NN>` per reaction.\n"
+        "The Producer records each Director decision and its reason in a `### TL-<NN>` entry.\n"
         "Use `Approved / LOCKED`, `More of`, `Change / Steer` or `Never` bullets.\n"
-        "Mark overrides with `Supersedes: TL-<prev>`. Refresh `taste-active.md` with\n"
+        "Mark overrides with `Supersedes: TL-<prev>`. The worker refreshes `taste-active.md` with\n"
         "`make memory-compile CAMPAIGN=<slug>`.\n"
     )
 

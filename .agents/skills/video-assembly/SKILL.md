@@ -1,11 +1,12 @@
 ---
 name: video-assembly
-description: "Campaign editing. Use when building animatics, cutting scenes, timing dialogue, mixing, finishing or exporting stems."
+description: "Production worker. Use for animatics, edits, speech timing, mixing, finishing and stems."
 ---
 
 # Video assembly
 
-Build from `shotlist.json` through `scripts/assemble.sh`. Keep selected
+Follow the Producer’s cut decisions. For campaigns build from
+`shotlist.json` through `scripts/assemble.sh`. Keep selected
 takes, edits, speech and intended pauses aligned at the target dimensions
 and frame rate. A custom effect can enter as `edit.source_clip`.
 
@@ -18,8 +19,9 @@ and frame rate. A custom effect can enter as `edit.source_clip`.
   grain to preserve brand colors.
 
 Honor scene bridges at natural speed. Match effects to visible contact and
-keep speech clear. Measure VO with `qa_media.py voice`. Shorten and rerecord
-overflowing lines without speeding up speech. Draft and final renders must
+keep speech clear. Measure VO with `qa_media.py voice`. Return an overlong line’s
+time budget for the Producer to rewrite before authorized rerecording.
+Preserve natural speech speed. Draft and final renders must
 pass [QA](../video-qa/SKILL.md) at −14 LUFS (±1 LU) and ≤ −1.0 dBTP.
 
 - [Editing and sound](references/cinematic-editing.md) for dialogue, scene

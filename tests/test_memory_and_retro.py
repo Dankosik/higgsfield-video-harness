@@ -287,6 +287,8 @@ class TestMemoryAndRetro(unittest.TestCase):
     def test_qa_media_log_review_appends_and_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_str:
             camp = Path(tmp_str)
+            for name in ("brief.md", "shotlist.json", "taste-log.md"):
+                shutil.copy2(EXAMPLE_CAMPAIGN / name, camp)
             # PASS defaults defect_class to NONE
             p1 = self._run_py(
                 "qa_media.py",
@@ -299,6 +301,8 @@ class TestMemoryAndRetro(unittest.TestCase):
                 "s01.still",
                 "--verdict",
                 "PASS",
+                "--reviewer-id",
+                "rev-stills",
                 "--summary",
                 "Clean 2k lock",
                 "--json",
@@ -388,7 +392,7 @@ class TestMemoryAndRetro(unittest.TestCase):
             self.assertEqual(r4_no_proof.returncode, 2, msg=r4_no_proof.stdout)
             self.assertIn("REVIEW_HANDOFF_INVALID", r4_no_proof.stdout)
 
-            # R5 PASS with --qa-report but missing --sheet or --crops is rejected; with all + --reviewer-id succeeds
+            # A complete media packet still needs primary sources and reviewer confirmation.
             qa_json = camp / "qc" / "s02_qa.json"
             qa_json.write_text('{"ok": true}\n', encoding="utf-8")
             sheet_png = camp / "qc" / "s02_sheet.png"
@@ -430,7 +434,8 @@ class TestMemoryAndRetro(unittest.TestCase):
                 "--json",
             )
             self.assertEqual(r5_no_crops.returncode, 2, msg=r5_no_crops.stdout)
-            r5_ok = self._run_py(
+            self.assertIn("--crops", r5_no_crops.stdout)
+            r5_args = [
                 "qa_media.py",
                 "log-review",
                 "--campaign",
@@ -447,32 +452,36 @@ class TestMemoryAndRetro(unittest.TestCase):
                 str(sheet_png),
                 "--crops",
                 str(crops_png),
-                "--reviewer-id",
-                "rev-lane-1",
                 "--json",
-            )
+            ]
+            for extra, missing in (
+                ([], "--reviewer-id"),
+                (["--reviewer-id", "rev-lane-1"], "--playback-reviewed"),
+            ):
+                failed = self._run_py(*r5_args, *extra)
+                self.assertEqual(failed.returncode, 2, failed.stdout)
+                self.assertIn(missing, failed.stdout)
+            r5_args.extend(["--reviewer-id", "rev-lane-1", "--playback-reviewed"])
+            for name in ("brief.md", "shotlist.json", "taste-log.md"):
+                (camp / name).unlink()
+                failed = self._run_py(*r5_args)
+                self.assertEqual(failed.returncode, 2, failed.stdout)
+                self.assertIn(name, failed.stdout)
+                shutil.copy2(EXAMPLE_CAMPAIGN / name, camp)
+            self.assertEqual(len((camp / "qc/review-log.jsonl").read_text().splitlines()), 3)
+            r5_ok = self._run_py(*r5_args)
             self.assertEqual(r5_ok.returncode, 0, msg=r5_ok.stdout + r5_ok.stderr)
             rec_ok = json.loads(r5_ok.stdout)["record"]
             self.assertEqual(rec_ok["reviewer_id"], "rev-lane-1")
+            self.assertTrue(rec_ok["playback_reviewed"])
             self.assertEqual(rec_ok["sheet"], str(sheet_png))
 
             # Corrupt review-log.jsonl fails closed
             with (camp / "qc" / "review-log.jsonl").open("a", encoding="utf-8") as fh:
                 fh.write("{corrupt\n")
-            p3 = self._run_py(
-                "qa_media.py",
-                "log-review",
-                "--campaign",
-                str(camp),
-                "--round",
-                "R5",
-                "--asset",
-                "s02.video",
-                "--verdict",
-                "PASS",
-                "--json",
-            )
+            p3 = self._run_py(*r5_args)
             self.assertEqual(p3.returncode, 2, msg=p3.stdout + p3.stderr)
+            self.assertIn("corrupt review-log", p3.stdout)
 
     def test_retro_harvest_aggregates_traces_and_memory_search_finds_hits(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_str:

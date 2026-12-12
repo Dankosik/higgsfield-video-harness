@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate AGENTS.md, Codex config sync, typed roles, and skill contracts."""
+"""Validate AGENTS.md, Codex config sync, native roles, and skill contracts."""
 
 from __future__ import annotations
 
@@ -16,7 +16,8 @@ import urllib.parse
 from pathlib import Path
 from typing import Any
 
-REQUIRED_ROLE_KEYS = ("name", "description", "class", "output_schema", "instructions")
+REQUIRED_ROLE_KEYS = ("name", "description", "developer_instructions")
+ROLE_HANDOFFS = {"worker-agent": "producer-result", "reviewer-agent": "review-result"}
 AGENTS_MD_MAX_LINES = 100
 DECISION_SKILL_MAX_LINES = 300
 SKILL_DESCRIPTION_MAX_CHARS = 320
@@ -342,106 +343,52 @@ def validate_instructions(repo_root: Path) -> dict[str, Any]:
 
     # 2. Config sync checks
     if proj_toml is not None and codex_toml is not None:
-        p_ma = (proj_toml.get("features") or {}).get("multi_agent_v2")
-        c_ma = (codex_toml.get("features") or {}).get("multi_agent_v2")
-        if c_ma is None:
-            errors.append(".codex/config.toml: missing 'features.multi_agent_v2'")
-        elif c_ma != p_ma:
-            errors.append(
-                f"config mismatch: features.multi_agent_v2 is {c_ma!r} in .codex/config.toml "
-                f"vs {p_ma!r} in .agents/codex-project.toml"
-            )
+        for key in ("features", "agents", "developer_instructions"):
+            if codex_toml.get(key) != proj_toml.get(key):
+                errors.append(f"config mismatch: {key} in .codex/config.toml and .agents/codex-project.toml")
 
-        p_agents = proj_toml.get("agents") or {}
-        c_agents = codex_toml.get("agents") or {}
+        features = codex_toml.get("features")
+        agents = codex_toml.get("agents")
+        if not isinstance(features, dict) or features.get("multi_agent_v2") is not True:
+            errors.append(".codex/config.toml: enable features.multi_agent_v2")
+        if not isinstance(agents, dict) or agents.get("enabled") is not True:
+            errors.append(".codex/config.toml: set agents.enabled = true")
+        else:
+            slots = agents.get("max_concurrent_threads_per_session")
+            if type(slots) is not int or slots < 2:
+                errors.append(".codex/config.toml: reserve capacity for a worker and independent review")
 
-        for key in ("enabled", "max_concurrent_threads_per_session"):
-            pv = p_agents.get(key)
-            cv = c_agents.get(key)
-            if cv is None:
-                errors.append(f".codex/config.toml: missing 'agents.{key}'")
-            elif cv != pv:
-                errors.append(
-                    f"config mismatch: agents.{key} is {cv!r} in .codex/config.toml "
-                    f"vs {pv!r} in .agents/codex-project.toml"
-                )
-
-        p_dev = proj_toml.get("developer_instructions")
-        c_dev = codex_toml.get("developer_instructions")
-        if isinstance(p_dev, str) and p_dev.strip():
-            if not isinstance(c_dev, str) or c_dev.strip() != p_dev.strip():
-                errors.append(
-                    "config mismatch: 'developer_instructions' in .codex/config.toml "
-                    "does not match .agents/codex-project.toml"
-                )
-        elif isinstance(c_dev, str) and c_dev.strip():
-            errors.append(
-                "config mismatch: 'developer_instructions' present in .codex/config.toml "
-                "but missing in .agents/codex-project.toml"
-            )
-
+        developer = codex_toml.get("developer_instructions")
+        if not isinstance(developer, str) or not developer.strip():
+            errors.append(".codex/config.toml: missing developer_instructions")
         mcp_hf = ((codex_toml.get("mcp_servers") or {}).get("higgsfield")) or {}
         mcp_url = mcp_hf.get("url") if isinstance(mcp_hf, dict) else None
         if not isinstance(mcp_url, str) or not mcp_url.strip():
             errors.append(".codex/config.toml: missing non-empty '[mcp_servers.higgsfield].url'")
 
-    # 3. Validate .agents/roles/*.toml
-    roles_dir = repo_root / ".agents" / "roles"
-    role_classes_dir = repo_root / ".agents" / "role-classes"
-    schema_anchor_cache: dict[Path, set[str]] = {}
-    if not roles_dir.is_dir():
-        errors.append("missing directory: .agents/roles")
-    else:
-        role_files = sorted(roles_dir.glob("*.toml"))
-        if not role_files:
-            errors.append(".agents/roles: no *.toml role definitions found")
-        for rpath in role_files:
-            checked["roles"] += 1
-            rel = str(rpath.relative_to(repo_root))
-            rdata = _load_toml(rpath, rel, errors)
-            if rdata is None:
-                continue
-            for key in REQUIRED_ROLE_KEYS:
-                val = rdata.get(key)
-                if not isinstance(val, str) or not val.strip():
-                    errors.append(f"{rel}: missing or empty required string key '{key}'")
-            rname = rdata.get("name")
-            if isinstance(rname, str) and rname.strip() != rpath.stem:
-                errors.append(
-                    f"{rel}: role name '{rname}' does not match filename stem '{rpath.stem}'"
-                )
-            rclass = rdata.get("class")
-            if isinstance(rclass, str) and rclass.strip():
-                class_doc = role_classes_dir / f"{rclass.strip()}.md"
-                if not class_doc.is_file():
-                    errors.append(
-                        f"{rel}: role class '{rclass}' has no matching file "
-                        f"'.agents/role-classes/{rclass}.md'"
-                    )
-            rschema = rdata.get("output_schema")
-            if isinstance(rschema, str) and rschema.strip():
-                raw_schema = rschema.strip()
-                if "#" in raw_schema:
-                    schema_file, schema_frag = raw_schema.split("#", 1)
-                else:
-                    schema_file, schema_frag = raw_schema, ""
-                schema_file = schema_file.strip()
-                if schema_file.endswith(".md"):
-                    schema_path = (repo_root / schema_file).resolve()
-                    if not schema_path.is_file():
-                        errors.append(
-                            f"{rel}: output_schema references missing file '{schema_file}'"
-                        )
-                    elif schema_frag.strip():
-                        if schema_path not in schema_anchor_cache:
-                            schema_anchor_cache[schema_path] = _CHECK_DOCS.extract_anchors(
-                                schema_path
-                            )
-                        frag_norm = urllib.parse.unquote(schema_frag).strip().lower()
-                        if frag_norm not in schema_anchor_cache[schema_path]:
-                            errors.append(
-                                f"{rel}: output_schema anchor '#{schema_frag}' not found in '{schema_file}'"
-                            )
+    # 3. Native Codex roles double as briefs for clients without a role selector.
+    roles_dir = repo_root / ".codex" / "agents"
+    handoff_doc = repo_root / "docs" / "delegation.md"
+    anchors = _CHECK_DOCS.extract_anchors(handoff_doc) if handoff_doc.is_file() else set()
+    for name in ROLE_HANDOFFS:
+        if not (roles_dir / f"{name}.toml").is_file():
+            errors.append(f"missing required role: .codex/agents/{name}.toml")
+    for path in sorted(roles_dir.glob("*.toml")):
+        checked["roles"] += 1
+        rel = str(path.relative_to(repo_root))
+        role = _load_toml(path, rel, errors)
+        if role is None:
+            continue
+        for key in REQUIRED_ROLE_KEYS:
+            if not isinstance(role.get(key), str) or not role[key].strip():
+                errors.append(f"{rel}: missing or empty required string key '{key}'")
+        if role.get("name") != path.stem:
+            errors.append(f"{rel}: role name must match filename stem '{path.stem}'")
+        anchor = ROLE_HANDOFFS.get(path.stem)
+        if anchor:
+            target = f"docs/delegation.md#{anchor}"
+            if anchor not in anchors or target not in str(role.get("developer_instructions")):
+                errors.append(f"{rel}: missing handoff reference or anchor '{target}'")
 
     # 4. Validate .agents/skills/<dir>/SKILL.md
     skills_dir = repo_root / ".agents" / "skills"
@@ -583,7 +530,7 @@ def validate_instructions(repo_root: Path) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Validate AGENTS.md, .codex/config.toml sync, .agents/roles, and .agents/skills."
+        description="Validate AGENTS.md, .codex/config.toml sync, .codex/agents, and .agents/skills."
     )
     parser.add_argument(
         "repo_root",

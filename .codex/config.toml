@@ -1,11 +1,13 @@
 # Synchronized with .agents/codex-project.toml and Higgsfield MCP endpoint.
-features.multi_agent_v2 = true
-
 developer_instructions = """
-During long renders and agent waits, report dispatch, meaningful progress,
-decisions, blockers and completion. Wait for events without polling healthy
-workers or sending unchanged updates unless the user requests a schedule.
+For video production follow AGENTS.md. The main thread delegates technical
+outcomes to fresh subagents. Crew keep technical work in their own context.
+Wait for events and report only material changes, decisions and results
+unless the user requests scheduled updates.
 """
+
+[features]
+multi_agent_v2 = true
 
 [agents]
 enabled = true

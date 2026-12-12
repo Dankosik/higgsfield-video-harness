@@ -13,6 +13,9 @@ For an existing script, [audit the original](draft-audit.md) first.
 
 ## Deliverable
 
+The Producer authors the script and judges what reads on mute. Have the
+crew verify speech timing and keep the arithmetic with the script.
+
 Use the [script format](../../../campaigns/example-product-spot/script.md).
 Identify the product, proposition, runtime, brand entry and delivery tier.
 Include the [Narrative Lock](../video-narrative/SKILL.md) and a Markdown table

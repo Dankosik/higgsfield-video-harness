@@ -10,4 +10,10 @@ Use `--json` to save machine-readable reports for review
 - `scripts/qa_media.py render <mp4> --sheet <png> [--crops <png>] [--verify-slices-dir <dir>] --json` (`make qa-render`) — enforces `-14 LUFS (±1.0 LU)`, `<= -1.0 dBTP`, and `non_div4_dims` warnings on `draft_cut.mp4` / `master.mp4`, and (when `--verify-slices-dir` is passed on masters `> 20s`) stream-copies `<= 20s` `part_XX.mp4` slices for fast `reviewer-agent` playback.
 - `make lookbook FILES="..." OUT=<png> LABELS="A,B,C"` — burns visual badges onto tiles for `R2` Lookbooks and `R3` stills strips.
 - `scripts/qa_media.py slice <sheet.png> --out-dir <dir> --rows 3 --cols 3 [--trim 4] --json` (`make slice-grid`) — splits `2x2`/`3x3` multi-angle sheets (`nano_banana_2_shots`) into standalone PNG tiles before upload.
-- `scripts/qa_media.py log-review --campaign <dir> --round <R> --asset <id> --verdict <PASS|CONCERNS|FAIL|REVIEW_HANDOFF_INVALID> [--defect-class <CLASS>] [--qa-report <json>] [--sheet <png>] [--crops <png>] [--reviewer-id <id>] [--summary "..."] --json` — appends every `#review-result` to `campaigns/<slug>/qc/review-log.jsonl` under `flock`. **Fail-closed:** `R4`/`R4A`/`R4B`/`R5` `PASS` is mechanically rejected unless both `--qa-report` and `--sheet` point to existing files (plus `--crops` pointing to an existing `1:1` PNG for `R5`).
+- `scripts/qa_media.py log-review --campaign <dir> --round <R> --asset <id> --version <n> --reviewer-id <id> --verdict <verdict> --defect-class <class> --summary "..." --json` appends the independent verdict to `qc/review-log.jsonl` under `flock`.
+
+A campaign `PASS` requires reviewer identity, brief, shotlist and active
+taste or source log. R4 (including pilots and drafts) and R5 additionally
+require existing `--qa-report` and `--sheet` files and `--playback-reviewed`.
+R5 also requires `--crops`. The playback flag records the reviewer's explicit
+confirmation. A file check cannot verify what someone saw or heard.

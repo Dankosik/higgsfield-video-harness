@@ -1,6 +1,6 @@
 ---
 name: performance-ads
-description: "Performance ads. Use when planning or producing static and vertical creative tests for paid social."
+description: "Production worker. Use for static and vertical creative tests for paid social."
 ---
 
 # Performance ads

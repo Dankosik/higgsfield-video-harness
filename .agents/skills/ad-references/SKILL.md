@@ -1,6 +1,6 @@
 ---
 name: ad-references
-description: "Commercial research. Use when finding real ads or analyzing their timing, sound and product proof."
+description: "Production worker. Use when researching commercial references, timing, sound and product proof."
 ---
 
 # Ad references
@@ -23,4 +23,5 @@ timestamps from memory.
 
 Compare the strongest contrasts and adapt two or three mechanisms for
 [concepts](../ad-concepts/SKILL.md) or [script](../ad-script/SKILL.md).
-Return inline unless requested or the campaign keeps research notes.
+Keep the research in the assigned notes or worker thread. Give the Producer
+the useful contrasts, access to the examples and any material gaps.

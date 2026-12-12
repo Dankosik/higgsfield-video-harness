@@ -31,8 +31,8 @@ for live flags and schemas.
      `--light custom --light_custom <json>` **without `--light_id`**.
 3. **Upscaler & finishing CLI gotchas:**
    - `topaz_video`, `topaz_image`, and `sam_3_3d` reject `higgsfield generate cost`
-     (`does not support alpha v2 cost estimation`); quote and run them in the
-     Higgsfield Web UI or externally.
+     (`does not support alpha v2 cost estimation`); paid campaign work needs
+     a supported guarded alternative.
    - `topaz_hyperion_2_5` (SDR→10-bit ProRes/EXR, `13–16 cr.` at 5s `1080p`, not
      a resolution upscaler) rejects video dimensions not divisible by 4 (works on
      `1920×1080`; fails on `854×480` and `1918×1080`).

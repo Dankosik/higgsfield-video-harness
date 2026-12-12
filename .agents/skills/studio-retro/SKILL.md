@@ -10,9 +10,10 @@ disable-model-invocation: true
 # Studio retro (R6)
 
 Show what the campaign taught us that could change the next one.
-Base proposals on `make retro-harvest CAMPAIGN=<slug>`, review findings,
-taste changes and the actual failed and successful prompts. Leave one-off
-plot details in the campaign.
+Delegate evidence gathering, comparison of failed and successful prompts
+and validation to a worker using `make retro-harvest CAMPAIGN=<slug>`,
+review findings and taste changes. Judge proposed lessons against the
+Director's reasons. Leave one-off plot details in the campaign.
 
 | Lesson | Destination |
 | --- | --- |

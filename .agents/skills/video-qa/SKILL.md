@@ -1,6 +1,6 @@
 ---
 name: video-qa
-description: "Media QA. Use when preparing Dailies, inspecting playback, checking a batch or verifying a master."
+description: "Worker and independent reviewer. Use for media QA, playback, batch and master verification."
 ---
 
 # Video QA
@@ -11,10 +11,15 @@ preference belongs to the Director.
 
 ## Evidence by stage
 
-Give a [fresh reviewer](../../../docs/delegation.md#pre-dailies-visual-critic)
-the brief, `taste-active.md` or source log, shotlist, relevant script,
-storyboard, style and references. Inspect the actual images and play the
-videos. Contact sheets alone miss stutters and transient defects.
+The worker prepares evidence for a [fresh reviewer](../../../docs/delegation.md#pre-dailies-visual-critic).
+The reviewer inspects the images and listens to the audio. For video,
+personally watch moving playback with synchronized sound where present.
+Frame grids, separate audio, silent decoding and player exit codes cannot
+establish this. State whether you experienced playback in the verdict.
+
+Every campaign review requires the brief, active taste or source log,
+shotlist and applicable script, storyboard, style and references. For
+blind reads experience the cut before opening creative sources.
 
 | Material | Evidence |
 | --- | --- |
@@ -30,10 +35,11 @@ segments of up to 20 seconds. Avoid loading raw masters above 25 MB.
 
 ## Verdict
 
-Return a [Review Result](../../../docs/delegation.md#review-result) with
-the evidence inspected, defect locations, impact and repair owner.
+Only the reviewer issues the [verdict](../../../docs/delegation.md#review-result).
+The worker records it with the proof and handles technical repairs.
 
-- `REVIEW_HANDOFF_INVALID` for missing or inaccessible required proof.
+- `REVIEW_HANDOFF_INVALID` for missing or inaccessible required proof,
+  including unavailable playback. A technical test alone cannot pass R5.
 - `FAIL` for technical faults, visible drift, broken continuity, conflicting
   speech or captions, stray type or logos, a taste regression or a failed
   story beat. Check motion, lip sync, locked lighting and cross-cut changes.

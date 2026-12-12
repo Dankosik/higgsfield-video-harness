@@ -1,6 +1,6 @@
 ---
 name: video-v2v-rewrite
-description: "Live-action video edits. Use when changing framing, lighting, setting, wardrobe or props while preserving a performance."
+description: "Production worker. Use for live-action changes to framing, lighting, sets, wardrobe or props that preserve a performance."
 ---
 
 # Live-action rewrite

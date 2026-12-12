@@ -1,6 +1,6 @@
 ---
 name: video-direction
-description: "Visual direction. Use when writing or repairing still and motion prompts, camera moves, acting or abstract product shots."
+description: "Production worker. Use to translate visual direction into still and motion prompts, or repair failed takes."
 ---
 
 # Video direction
