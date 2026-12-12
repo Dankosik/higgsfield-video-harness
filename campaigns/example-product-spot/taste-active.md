@@ -4,7 +4,7 @@
 
 Brand taste seed: brands/example-brand/taste.md
 
-Compiled active rules from `taste-log.md` (read this first; open `taste-log.md` for full history).
+Current Director decisions. See `taste-log.md` for reasons and earlier versions.
 
 ## Active LOCKED
 

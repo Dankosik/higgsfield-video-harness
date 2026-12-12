@@ -1,6 +1,7 @@
-# Model Prompt Calibration and Failure Diagnostics
+# Model prompt calibration and diagnostics
 
-Engine-specific prompt tuning and root-cause repair rules for `R4`/`R5` motion prompts and isolated video tasks. Always verify live parameters via `higgsfield model get <id> --json` / `workflow get <id> --json` and cost routing in [Model Selection](../../higgsfield-cli/references/model-selection.md).
+These ranges are starting points for a particular engine and shot.
+Use the [current schema](../../higgsfield-cli/SKILL.md) for accepted inputs.
 
 ## Model-by-Model Prompt Calibration
 
@@ -18,18 +19,21 @@ Engine-specific prompt tuning and root-cause repair rules for `R4`/`R5` motion p
 | LTX-2 *(external)* | **60–110 words** (4–8 sentences) | Strictly **one flowing present-tense paragraph**, chronological order with interwoven audio | Fast chronological audio-video takes | Bullet lists, comma tags, or past tense stall motion calculation |
 | Sora 2 *(external)* | **50–90 words** | Counted action beats (`takes four steps, pauses, pulls curtain in final second`) + material physics | Coherent multi-second temporal continuity and physical interaction | Vague single verbs (`walks`, `jumps`) cede choreography to random rewrites |
 
-## Language, Structure, and Negation Rules
+## Language and structure
 
-1. **English direction, native dialogue:** Write camera, framing, physics, lighting, and acoustic direction in precise English (dense VLM training captions align sharpest in English; Simplified Chinese is equally sharp for East Asian cultural aesthetics on Kling/Wan/Seedance). Keep spoken character dialogue in its target language with explicit attribution (`says in natural Russian, quiet steady voice: ...`).
-2. **Structured prose vs. raw JSON:** Text encoders (T5 / UMT5 / MLLM) gain **no hidden neural boost** from raw JSON brackets—punctuation consumes token budget. Use JSON only as an internal pipeline checklist. Feed clean short prose for single-shot I2V, labeled Cinema Spec sections (`REFERENCE ROLES`, `LIGHT INTEGRATION`, `SHOT A/B`, `AUDIO`, closing `POSITIVE CONSTRAINTS` lock) for `seedance_2_5` multi-ref `6s` 2-shots, or optional `PARAMS {}` / `LOCK MANIFEST` blocks for `12–20s` stylized packs ([ultra-lean case study](seedance-spec-case-study.md)).
-3. **Positive phrasing vs. narrow explicit exclusions:** Express every visual, lighting, texture, and camera preference as its **positive physical target** (`locked-off tripod shot`, `matte grain`, `soft overcast daylight`). Reserve explicit `No ...` lines strictly for:
-   - suppressing native score (`NO MUSIC. NO BACKGROUND SCORE. Native diegetic sound only.`);
-   - suppressing burned-in captions on dialogue shots (`No subtitles, no captions, no on-screen text.`);
-   - short technical artifacts inside a dedicated API `negative_prompt` field when exposed (`subtitles, captions, watermark, flicker`).
+English descriptions of movement, light and sound often work well.
+Keep spoken lines in the target language and attribute them to the
+speaker. Use a short paragraph for a single action or labeled sections
+for several shots. [Prompt examples](prompt-patterns.md) illustrate both.
+
+Describe the desired physical state where possible. Explicit exclusions
+can help suppress score, subtitles and technical artifacts when supported.
 
 ## Symptom-to-Fix Prompt Diagnostics
 
-On `ITERATING` retries (`v1 -> v2`), apply **One Variable Per Re-roll**: diagnose the primary defect below and change only that single axis while holding working anchors constant. On long structured `Seedream 5.0 Pro` or `Seedance 2.5` prompts, insert an explicit inline **`CRITICAL CORRECTION`** clause directly on the drifting entity (`@entity — critical correction: <exact physical state/placement>, NOT <the v1 error>`) instead of rewriting working sections from scratch, and mirror the fixed invariant inside the closing **`POSITIVE CONSTRAINTS`** lock block.
+Changing only the failed detail can help isolate a defect. On a long
+structured prompt an inline `CRITICAL CORRECTION` beside the drifting
+subject can preserve the rest of the take.
 
 | Observed Defect on Clip / Contact Sheet | Root Cause | Surgical Prompt / Conditioning Fix |
 | --- | --- | --- |

@@ -474,7 +474,7 @@ def compile_active_taste(
         "",
         f"Brand taste seed: {parsed['brand_seed']}",
         "",
-        "Compiled active rules from `taste-log.md` (read this first; open `taste-log.md` for full history).",
+        "Current Director decisions. See `taste-log.md` for reasons and earlier versions.",
     ]
 
     if total_entries == 0:

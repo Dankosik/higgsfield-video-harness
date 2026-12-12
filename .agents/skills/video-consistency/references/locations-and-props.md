@@ -1,12 +1,12 @@
-# Locations, Buildings & Props Continuity Runbook
+# Location and prop references
 
-Executable protocol for building, wiring, and preserving **locations (interiors), buildings (exteriors), props, and vehicles** within a scene and across cuts in Higgsfield and modern DiT video models. Verify live schemas and prices via `higgsfield model get <id> --json`, `workflow get <id> --json`, and `generate cost` before quoting; validate reference budgets offline via `make campaign-check CAMPAIGN=<slug>`.
+The planned camera angles determine which walls, reflections and states the
+viewer needs to recognize. Use the examples that fit the shot. Verify model
+limits and rates through [Higgsfield](../../higgsfield-cli/SKILL.md).
 
-## 1. Fast Plate Triage (IF / THEN)
+## 1. Plate options by shot
 
-Run this triage during `R1B` before planning `R2` credits so simple 1-angle spots never burn extra plates and complex cuts never skip required geometry:
-
-| IF the storyboard / brief contains… | THEN require this plate / tier | Tool / Path |
+| IF the storyboard / brief contains… | Reference options | Tool / Path |
 | :--- | :--- | :--- |
 | **Single-angle room or exterior** (camera stays on one side, no mirror) | **Tier 1:** 1 Empty Master Wide (`24–28mm`) only — skip Reverse Wall | `soul_location` (`0.12 cr.`) → Web `Unlimited` / `seedream_v5_pro` / `seedream_5_5` / `nano_banana_2_1` |
 | **Reverse shots, OTS dialogue, 180° coverage, or mirror/glass reflections** | **Tier 1+:** Empty Master Wide **+ Reverse Wall (`~120–180°`)** | Lock Master (`R2A`) → derive Reverse Wall (`R2B`) via `3d_jutsu_angles` or `nano_banana_2_1` |
@@ -16,48 +16,30 @@ Run this triage during `R1B` before planning `R2` credits so simple 1-angle spot
 | **Client photo has wrong `aspect_ratio` or background clutter** | Normalize **before** locking `R2` Master (`outpaint` to campaign ratio; isolate prop) | `outpaint` / `flux_2_pro_outpaint`; `image_background_remover` / `image_decompose` |
 | **Complex multi-room building, continuous flythrough, or 20+ shots on one set** | **Tier 3 3D Anchor:** persistent 3D mesh/splat (`World Labs Marble` / 3DGS `.ply` / Blender greybox) | Render angle stills from virtual cameras → photoreal pass in `R3` or `depth_anything_video` |
 
-## 2. Round-by-Round Execution Protocol
+## 2. Examples by stage
 
-Execute in strict round order. Never invent new walls, scales, or props inside `R4/R5` video prompts.
+- **R1B.** A north/east/south/west map can locate doors, windows and key
+  light independently of camera position. Note the facing wall, eyeline
+  and prop state for a reverse. Example IDs include `loc_hall_west`,
+  `bldg_station_front` and `prop_kettle_open`.
+- **R2A.** An empty location isolates geometry. A separate prop on matte
+  `#808080` gray with soft 5000–5600 K light shows shape and finish
+  without a baked-in setting.
+- **R2B.** A reverse, three-quarter angle, relit state or scale view can
+  come from one approved original. To separate a contact sheet, try
+  `make slice-grid FILE=hall.png OUT_DIR=tiles ROWS=3 COLS=3 TRIM=4 PREFIX=loc_hall`.
+  Outpainting can recover missing margins when a source photo is too narrow.
+- **R3.** Combine the visible wall, cast and relevant props. For mirrors,
+  compare the implied camera position, reflected surfaces and light source.
+- **R4–R5.** A canonical wall or prop reference can protect the area revealed
+  by movement. Support for combining keyframes with additional references
+  varies by [model](../../higgsfield-cli/references/live-workflows.md).
 
-### Step A — `R1B` Spatial Blueprint & Manifest (`0 cr.`)
-1. Write an absolute **4-Wall Spatial Map (`N / E / S / W`)** plus fixed key-light source and prop scale ratios inside `storyboard.md` and `shotlist.json` (`continuity_lock`).
-2. Tag every shot in `storyboard.md` with **`CAM`** (position + facing wall), **`EYELINE`**, and mutable **`PROP STATE`**.
-3. Run Section 1 Triage and declare all needed `R2A` Masters (`variants_requested: 3`) and `R2B` derived plates (`variants_requested: 1`) in `shotlist.json` using per-entity ID prefixes (`loc_<set>_*`, `bldg_<name>_*`, `prop_<item>_*`).
-4. Run `make campaign-check CAMPAIGN=<slug>` to verify hard CEL limits, optimal ref budgets (`3–5` max `6` stills, `2–4` max `5` video), and `Campaign cap`.
-- *Done when:* `make campaign-check` passes with zero errors, every multi-angle/reverse/mirror set has a planned Reverse Wall, and every shot declares only visible refs.
+### Motion options
 
-### Step B — `R2A` Master Taste Lock (Unlimited-First)
-1. Follow [Model Selection](../../higgsfield-cli/references/model-selection.md): check **`higgsfield.ai` Web `Unlimited` (`0 cr.`)** first for multi-plate Asset Bibles; fall back to `soul_location` (`0.12 cr.`) / economy CLI drafts → hero `2k`/`4k` lock (`seedream_5_5` `1.5 cr.` `2k` / `2.5 cr.` `4k`, `nano_banana_2_1` `2 cr.` `2k` / `3 cr.` `4k`, `seedream_v5_pro` `2.5 cr.` at `2k` max, or `flux_3_image` `3 cr.` `2k`).
-2. Generate `A / B / C` variants of **Empty Masters** (zero people, zero stray clutter) and **`#808080` matte mid-gray Props** (`5000–5600K` soft diffused light, soft contact shadow). Keep invented characters isolated *without* hero props in `R2A`.
-3. Filter via fresh `reviewer-agent`, ship `Dailies 2`, upload approved winners via `hf_guard.py upload --round R2`, and set `status: "LOCKED"` + `approved_upload_id` in `shotlist.json`.
-- *Done when:* every primary location, building, prop, and cast Master is `LOCKED` with an `approved_upload_id`.
-
-### Step C — `R2B` Plate Expansion (Only Triggered Plates)
-1. For each plate triggered by Section 1 Triage, generate from the **locked `R2A` Master UUID** using `variants_requested: 1` (never burn 3× variants on an already-locked room):
-   - Specific reverse/3/4/high angle → `3d_jutsu_angles` (`--resolution 2k`) or `nano_banana_2_1` (`2k`/`4k`).
-   - Full angle pack from 1 master → `nano_banana_2_shots` → slice clean tiles with `make slice-grid FILE=<sheet.png> OUT_DIR=<dir> ROWS=3 COLS=3 TRIM=4 PREFIX=loc_<set>` → inspect via `view_image` → keep only winning tiles.
-   - Lighting/time-of-day shift → `nano_banana_2_relight` (see Section 5 cube codes) or `flux_kontext`.
-   - Mismatched client ratio or cluttered photo → `outpaint` / `flux_2_pro_outpaint` or `image_background_remover` / `image_decompose`.
-2. Inspect derived plates via `reviewer-agent` against the `R2A` Master (same architecture, finishes, and proportions), upload winners via `hf_guard.py upload --round R2`, and lock UUIDs in `shotlist.json` (`lookbook[]` or `references[]`).
-- *Done when:* every Reverse Wall, State Plate, and Scale Reference needed by `storyboard.md` is uploaded, QA-verified, and registered in `shotlist.json`.
-
-### Step D — `R3` Keyframe Assembly (`2k`/`4k` Stills)
-1. For each shot, bind **3–5 visible-only refs** (`1–2` matching location/wall plates + `1` cast + `1–2` visible props). Omit off-screen props and unused walls (**Visibility Pruning**).
-2. Write the still prompt using the **4-part `R3` template** in Section 3 (`[Camera + Facing Wall] + [Placement & Contact Shadow] + [Scale Ratio] + [Pigment Isolation]`).
-3. Render at **`2k` or `4k`** (`seedream_5_5`, `nano_banana_2_1`, `kling_image_4_0`, or `seedream_v5_pro` at `2k` max), audit via `reviewer-agent` (check 4-wall geography, reflections, doorway thresholds, prop scale, and state), ship `Dailies 3` + `animatic.mp4`, lock approved stills, and upload via `hf_guard.py upload --round R3`.
-- *Done when:* every shot's spatial geometry, scale, reflection, and lighting continuity is visibly proven in `LOCKED` `R3` stills before spending a single video credit.
-
-### Step E — `R4 / R5` Delta Motion & Surgical Prop Rescue
-1. For each shot, bind **2–4 visible-only images**: `1` locked `R3` `--start_image` + `1–2` highest-risk canonical **`R2`** UUIDs (rotating prop or wall revealed by camera move) + optional `1` locked `R3` `--end_image`. Honor hard CEL rules (`wan3_0` / `wan3_0_prime` / `minimax_h3` forbid combining `start_image`/`end_image` with reference media; `flux_3_video` forbids mixing images with `video_references` — see [Live Workflows](../../higgsfield-cli/references/live-workflows.md)).
-2. **Canonical Source Law:** Never chain compressed video screenshots shot-over-shot (*photocopy cascade*). If bridging continuous action via `sNN.last_frame`, always include the original locked `R2` prop/location UUIDs in `--image_references`.
-3. Choose motion topology:
-   - **Standard cut-by-cut:** `seedance_2_5 --mode omni_reference` (`--draft true` → `--draft_job_id` + `--bitrate_mode high`) or `kling4_0 --mode reference-to-video --duration 5` *(pass `--duration` explicitly; live default is `10s` = `37.5 cr.` at `1080p`)*.
-   - **2–4 cuts inside ONE room:** native CLI multi-shot (`kling_o3_image_reference --multi_shots true --multi_prompt [...]`) or timecoded `seedance_2_5` 2-shot blocks *(live `kling4_0` has no CLI `multi_shots`/`multi_prompt`)*.
-   - **Unbroken camera continuation:** `--mode video_extension --extension_mode forward|backward` (`seedance_2_5` / `cinematic_studio_video_4_0`), or `--start_image` + `--end_image` when physically traversable in 5s with a true 3D verb (`Dolly`/`Truck`, never `Zoom`/`Pan`).
-4. Write a **delta-only** video prompt pairing every `@ImageN` tag with its concrete noun (never restate static room walls or prop appearance).
-5. **Surgical Prop Rescue:** If a take nails acting and camera motion but one prop drifts mid-clip, repair it with `hf_mult_replace_object_flash` (`12 cr.`, `1080p`-only), `hf_mult_replace_object` (`120 cr.`), or `kling4_0 --mode video-edit --duration 5` (`22.5 cr.`) bound to the canonical `R2` prop plate instead of discarding the clip.
-- *Done when:* `3x2` contact sheets (and `1:1` `--crops` on `R5`) pass `reviewer-agent` on start, middle, and end frames with zero 180° flips, scale jumps, prop morphing, or post-transition `xfade` band-aids.
+- **Standard cut-by-cut:** `seedance_2_5 --mode omni_reference` (`--draft true` → `--draft_job_id` + `--bitrate_mode high`) or `kling4_0 --mode reference-to-video --duration 5` *(pass `--duration` explicitly; live default is `10s` = `37.5 cr.` at `1080p`)*.
+- **2–4 cuts inside ONE room:** native CLI multi-shot (`kling_o3_image_reference --multi_shots true --multi_prompt [...]`) or timecoded `seedance_2_5` 2-shot blocks *(live `kling4_0` has no CLI `multi_shots`/`multi_prompt`)*.
+- **Unbroken camera continuation:** `--mode video_extension --extension_mode forward|backward` (`seedance_2_5` / `cinematic_studio_video_4_0`), or `--start_image` + `--end_image` when physically traversable in 5s with a true 3D verb (`Dolly`/`Truck`, never `Zoom`/`Pan`).
 
 ## 3. Copy-Ready Templates
 

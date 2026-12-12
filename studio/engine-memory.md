@@ -4,6 +4,10 @@ Empirical model and pipeline observations tracked with ACE delta counters (`help
 absolute verification dates (`YYYY-MM-DD`), and lifecycle status (`active`, `stale`, `graduated_to_code`, `archived`).
 Keep under 120 lines; `scripts/check-memory.py` flags `active` rules older than 60 days for re-verification.
 
+These are dated observations. Use them as leads when choosing or debugging
+a model. [Current checks and permissions](../.agents/skills/higgsfield-cli/SKILL.md)
+govern execution, including the price of each generation.
+
 ## Image & Video Models
 
 - [ENG-01] model=bytedance_video_upscale | helpful=0 | harmful=3 | verified=2026-11-20 | status=graduated_to_code

@@ -1,6 +1,8 @@
-# Motion Design, Abstract Objects & Zero-Actor Commercials
+# Motion design and abstract product shots
 
-Canonical direction playbook for **zero-actor product films, abstract sculptural motion, and Apple / OpenAI / SaaS launch aesthetics**. For live model quotes and CLI CEL/flag rules, cross-check [Model Selection](../../higgsfield-cli/references/model-selection.md) and [Live Workflows](../../higgsfield-cli/references/live-workflows.md); for finishing order and compositing tiers, see [Video Assembly](../../video-assembly/SKILL.md).
+Options for making materials, transitions and lighting changes legible.
+For current controls see [Higgsfield](../../higgsfield-cli/SKILL.md).
+For compositing see [assembly](../../video-assembly/SKILL.md).
 
 ## 1. Physical Material Micro-Grammar & 4-Part Studio Lighting
 
@@ -40,7 +42,7 @@ NO MUSIC. NO BACKGROUND SCORE. Native diegetic sound only.
 
 ### B. Sculptural Kinetic Macro / Robo-Arm Showcase
 
-Use a clean uncluttered studio backdrop, one hero object, and `50mm` or `85mm` at `f/4`. Prefer a **`45–90° Arc`** in 5s over a full `360° Orbit` (which forces unobserved-back hallucination unless anchored via `3D Jutsu` or multi-angle `R2` plates). When driving the move via Web Cinema Studio `#Robo Arm` or `#Lazy Susan`, obey **Zero Double-Command** ([Camera Control](camera-control.md#1-four-hard-camera-invariants))—omit prose camera verbs so the mechanical preset owns the trajectory while prose governs material light-play and sound:
+Use a clean uncluttered studio backdrop, one hero object, and `50mm` or `85mm` at `f/4`. Prefer a **`45–90° Arc`** in 5s over a full `360° Orbit` (which forces unobserved-back hallucination unless anchored via `3D Jutsu` or multi-angle `R2` plates). When driving the move via Web Cinema Studio `#Robo Arm` or `#Lazy Susan`, obey **Zero Double-Command** ([Camera Control](camera-control.md#1-common-camera-constraints))—omit prose camera verbs so the mechanical preset owns the trajectory while prose governs material light-play and sound:
 
 ```text
 [When using Web Cinema Studio #Robo Arm or #Lazy Susan — omit camera verbs]
@@ -101,5 +103,3 @@ Apply **One Variable Per Re-roll** when diagnosing `R3`–`R5` abstract or motio
 | **3. Caustic / Shadow Drift** *(swimming-pool stripes on stone, ghost flares, dimming bulbs, shifting shadows)* | Prompt asked for *"breathing daylight"*, *"gliding light"*, or *"shimmering caustics"* on a locked hold | Enforce the **Stationary-Light Law**: lock fixed sunlight edge, motionless shadows, and constant practical Kelvin luminance from frame 1 to final frame; restrict micro-motion to subtle 35mm atmosphere and internal glass refraction only |
 | **4. Garbled AI Text / Logos** *(warped letters, mangled Cyrillic, invented trademarks)* | Asking diffusion/video models to render fine copy, UI, or brand wordmarks | Enforce the **0-Text Diffusion Boundary**: prompt 100% unbranded text-free plates/clips (`zero logos, zero text`) and composite crisp typography, UI, and SVG wordmarks in `Supercomputer / AI Motion Design` (proofs) or local Remotion / Python+`resvg-py` / AE after LUT |
 | **5. Cross-Engine Contrast / Color Jumps** *(black-level or exposure pop between still montage, video climax, and title cards)* | Missing HEX palette lock or LUT applied unevenly across stills, video, and graphics | Lock mirrored HEX Percentage Palette across all `R2`/`R3` plates, then apply one shared 3D LUT + matched temporal grain strictly to photographic plates and live video **before** compositing clean vector/typography cards ([Video Assembly](../../video-assembly/SKILL.md)) |
-
-*Done when:* zero-actor plates lock physical material micro-grammar, single motivated studio key, `0.1s` silhouettes, and mirrored HEX palettes; locked holds obey the Stationary-Light Law; sub-0.5s openings use multi-angle `2K` stills instead of wasted video credits; all text/logos obey the 0-Text Diffusion Boundary; and every shot routes to the right lane across generative, 3D, Web `Supercomputer / AI Motion Design`, and local deterministic compositors.

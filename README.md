@@ -11,7 +11,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
   <a href="#prerequisites"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white"></a>
   <a href="#prerequisites"><img alt="Zero PyPI Dependencies" src="https://img.shields.io/badge/Dependencies-Python%20stdlib%20%2B%20FFmpeg-2ea44f"></a>
-  <a href="#multi-agent-architecture"><img alt="AGENTS.md + Skills" src="https://img.shields.io/badge/AGENTS.md-4%20Roles%20%7C%2013%20Skills-111827"></a>
+  <a href="#multi-agent-architecture"><img alt="AGENTS.md + Skills" src="https://img.shields.io/badge/AGENTS.md-4%20Roles%20%7C%2018%20Skills-111827"></a>
 </p>
 
 <p align="center">
@@ -84,11 +84,11 @@ flowchart LR
 
 | Round | What the Crew builds internally | What you review (**Dailies**) | Typical CLI credits\* |
 | --- | --- | --- | --- |
-| **R0 — Brief** | Checks account balance, brand taste, and your local photos; asks 3–5 meaning-only questions (viewer feeling, brand truth, taboos, budget cap) | Plain-language `brief.md` card + `Campaign cap` confirmation | `0 cr.` |
-| **R1 — Story & Quote** | **1A:** Commercial references + 4–5 distinct swap-tested pitches. **1B:** Timed 3-column script, continuity-locked storyboard, style bible, and live `generate cost` pricing | **1A:** Pick or blend a concept · **1B:** Beat-by-beat story + exact round-by-round price list | `0 cr.` |
+| **R0 — Brief** | Checks account balance, brand preferences and photos. Clarifies open creative and budget decisions. | Plain-language `brief.md` card + `Campaign cap` confirmation | `0 cr.` |
+| **R1 — Story & Quote** | **1A:** Commercial references + 4–5 distinct swap-tested pitches. **1B:** Timed 3-column script, continuity-locked storyboard, style bible, and live `generate cost` pricing | **1A:** Pick or blend a concept · **1B:** Beat-by-beat story, budget plan and next-round quote | `0 cr.` |
 | **R2 — Lookbook** *(auto-skipped if your real photos cover cast/objects)* | Generates 2–3 contrasting visual options (`A / B / C`) per hero character/prop, filters defects internally, stitches a labeled grid | Labeled `lookbook.png` (`A / B / C`) + `R3` quote | `~20–45 cr.` |
 | **R3 — Stills & Animatic** | Generates keyframe stills locked to your photos & `LOCKED` Lookbook UUIDs, checks VO timing (`qa_media.py voice`), generates rough music, cuts a playable still animatic | `stills_strip.png` + playable `animatic.mp4` (`0` video cr.) + `R4A` quote | `~30–50 cr.` |
-| **R4 — Motion Dailies** | **4A (Risk-First Pilot):** Shoots the hardest shot first (hands, physics, reflections) at draft quality. **4B:** Shoots remaining draft shots in parallel and cuts `draft_cut.mp4` | **4A:** Pilot clip · **4B:** Full `draft_cut.mp4` + per-shot `1080p` upgrade prices | `~45–90 cr.` |
+| **R4 — Motion Dailies** | **4A (Risk-First Pilot):** Shoots the hardest shot first (hands, physics, reflections) at draft quality. **4B:** Shoots remaining draft shots and cuts `draft_cut.mp4` | **4A:** Pilot clip · **4B:** Full `draft_cut.mp4` + per-shot `1080p` upgrade prices | `~45–90 cr.` |
 | **R5 — Final Master** | Upgrades **only** approved unlocked shots to `1080p`, re-runs FFmpeg QA + Visual Critic, masters to `-14 LUFS`, and exports clean stems | `master.mp4` + `stems/` + spend receipt + optional brand taste graduation | Approved quote |
 
 *\*Typical ranges reflect paid CLI runs for a 3-shot 15-second commercial. Using `higgsfield.ai` **Web Unlimited (`0 cr.`)** when available reduces image and draft video spend to `0 cr.`.*
@@ -99,7 +99,7 @@ At the end of each round, the crew stops and sends you one compact **Dailies Pac
 
 1. **What to inspect** — one visual board or playable video (`lookbook.png`, `stills_strip.png` + `animatic.mp4`, pilot clip, `draft_cut.mp4`, or `master.mp4`).
 2. **Filtered internally** — a single plain sentence noting defects caught before you saw the cut (or any borderline trade-off worth your call).
-3. **2–3 plain-language taste questions** — comparative `A / B / C` choices or blends, never technical CLI jargon.
+3. **Creative decision** — a clear recommendation or distinct options you can choose or blend.
 4. **Next-round Cost Ticket** — credits spent so far, remaining `Campaign cap`, exact live quote for the **next single round only**, and the proposed round cap.
 
 Need to tweak just one shot? Approved shots stay **`LOCKED`** (`0 cr.`), only the steered shot bumps to `v2` (`ITERATING`), and you approve a surgical micro-quote before re-rolling.
@@ -153,7 +153,7 @@ No voiceover—quiet morning ritual feel, tactile steam and ceramic sound design
 Start R0.
 ```
 
-Your agent reads [`AGENTS.md`](AGENTS.md) and [`.agents/skills/`](.agents/skills), inspects your local photos and Higgsfield account balance, asks 3–5 focused meaning questions, and walks you through `R0` → `R5`.
+Your agent starts with [the studio rules](AGENTS.md), confirms the brief and budget with you, and follows the [campaign workflow](docs/workflow.md). It consults relevant skills and their examples as needed.
 
 ---
 
@@ -208,7 +208,7 @@ The harness does not hardcode one model for every job. It checks **live Higgsfie
 
 ## Multi-Agent Architecture
 
-Built on open, agent-agnostic primitives—[`AGENTS.md`](AGENTS.md), 13 portable skills in [`.agents/skills/`](.agents/skills), pure Python/FFmpeg scripts, and Higgsfield MCP (`https://mcp.higgsfield.ai/mcp`)—so you can run the studio in **Claude Code**, **OpenAI Codex**, **Cursor**, **Antigravity**, or any CLI coding agent. Ready-to-use multi-agent presets for Codex are also bundled in [`.codex/config.toml`](.codex/config.toml) and [`.agents/roles/`](.agents/roles).
+The [studio rules](AGENTS.md) define who can approve work and spend credits. Each [skill](.agents/skills) describes the result for a particular task and links to examples and technical references. The [Codex configuration](.codex/config.toml) and [role definitions](.agents/roles) cover delegation and review.
 
 ### 4 Specialized Roles ([`.agents/roles/`](.agents/roles))
 
@@ -217,15 +217,16 @@ Built on open, agent-agnostic primitives—[`AGENTS.md`](AGENTS.md), 13 portable
 | **`evidence-agent`** | Read-only | Queries live Higgsfield schemas, `generate cost`, account balance, brand profiles, local photos, and `receipts.jsonl` |
 | **`specialist-agent`** | Read-only | Develops `Narrative Lock` arcs, swap-tested concepts, 3-column scripts, continuity-locked storyboards, modern DiT prompts, and anti-IP rewrites |
 | **`worker-agent`** | Disjoint write scope | Executes one Lookbook entity, still, video shot, audio stem, or assembly unit via `hf_guard.py` (CLI + `log-web`), `qa_media.py`, and `assemble.sh` |
-| **`reviewer-agent`** | Fresh read-only | Unbiased pre-Dailies Visual Critic (`view_image`) that inspects stills, `3x2` contact sheets, and `R5`/upscale `1:1` crop strips against `taste-active.md` and `Narrative Lock` (`Blind Viewer Read`) and logs defects via `qa_media.py log-review` |
+| **`reviewer-agent`** | Fresh read-only | Inspects images, playback and QA reports against the brief and approved choices. The Root Producer logs the verdict. |
 
-### 13 Bundled Skills ([`.agents/skills/`](.agents/skills))
+### 18 Bundled Skills ([`.agents/skills/`](.agents/skills))
 
 | Category | Skills |
 | --- | --- |
-| **Alignment, Discovery & Retro** *(user-invoked)* | [`idea-refine`](.agents/skills/idea-refine/SKILL.md) (converge raw ideas into an MVP bet) · [`grilling`](.agents/skills/grilling/SKILL.md) (meaning-only alignment interview) · [`studio-retro`](.agents/skills/studio-retro/SKILL.md) (`R6` trace harvest & gated Dream consolidation) |
+| **By request** | [`idea-refine`](.agents/skills/idea-refine/SKILL.md) · [`grilling`](.agents/skills/grilling/SKILL.md) · [`studio-retro`](.agents/skills/studio-retro/SKILL.md) |
 | **Narrative & Commercial Craft** | [`video-narrative`](.agents/skills/video-narrative/SKILL.md) (`Narrative Lock`, `BUT/THEREFORE` causality, Deletion Test, `0.1s` semiotics, Blind Viewer Read) · [`ad-references`](.agents/skills/ad-references/SKILL.md) · [`ad-concepts`](.agents/skills/ad-concepts/SKILL.md) · [`ad-script`](.agents/skills/ad-script/SKILL.md) · [`ad-storyboard`](.agents/skills/ad-storyboard/SKILL.md) |
 | **Production, QA & Mastering** | [`higgsfield-cli`](.agents/skills/higgsfield-cli/SKILL.md) · [`video-direction`](.agents/skills/video-direction/SKILL.md) · [`video-consistency`](.agents/skills/video-consistency/SKILL.md) · [`video-qa`](.agents/skills/video-qa/SKILL.md) · [`video-assembly`](.agents/skills/video-assembly/SKILL.md) |
+| **Specialized [production tracks](docs/flows.md)** | [`video-v2v-rewrite`](.agents/skills/video-v2v-rewrite/SKILL.md) · [`video-previz-vfx`](.agents/skills/video-previz-vfx/SKILL.md) · [`hybrid-motion-graphics`](.agents/skills/hybrid-motion-graphics/SKILL.md) · [`performance-ads`](.agents/skills/performance-ads/SKILL.md) · [`youtube-clipping`](.agents/skills/youtube-clipping/SKILL.md) |
 
 ---
 
@@ -267,11 +268,11 @@ Core mechanical scripts under [`scripts/`](scripts):
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Always-loaded studio rules, guardrails, and context pointers for coding agents |
 | [`docs/workflow.md`](docs/workflow.md) | Complete `R0`–`R5` feedback loop, Dailies Packet format, Taste Memory, and budget/lock invariants |
-| [`docs/delegation.md`](docs/delegation.md) | Subagent roles, Codex V2 setup, pre-Dailies Visual Critic protocol, and retry/timeout recovery |
+| [`docs/delegation.md`](docs/delegation.md) | Role handoffs, independent review and retry recovery |
 | [`docs/grilling.md`](docs/grilling.md) | Meaning-only alignment and comparative taste-fork interview protocol |
 | [`docs/ad-craft-glossary.md`](docs/ad-craft-glossary.md) | Shared vocabulary across the 4 commercial craft skills (`swap test`, `mute test`, `Continuity Lock`, `test-take check`) |
 | [`docs/writing-for-agents.md`](docs/writing-for-agents.md) | Authoring rules for keeping `AGENTS.md`, skills, and roles minimal and mechanically verified |
-| [`.agents/`](.agents) & [`.codex/config.toml`](.codex/config.toml) | 4 agent role definitions, 13 portable Agent Skills, model benchmarks, and bundled Codex + Higgsfield MCP config |
+| [`.agents/`](.agents) & [`.codex/config.toml`](.codex/config.toml) | 4 agent role definitions, 18 portable Agent Skills, model benchmarks, and bundled Codex + Higgsfield MCP config |
 | [`studio/`](studio) | Long-term studio memory: Director preferences (`director.md`), ACE model playbook (`engine-memory.md`), and SIM harness evolution log (`evolution-log.md`) |
 | [`scripts/`](scripts) & [`tests/`](tests) | Mechanical spend/QA/memory/retro/assembly scripts and stdlib `unittest` suite |
 | [`brands/example-brand/`](brands/example-brand) | Example reusable brand identity and graduated taste memory |

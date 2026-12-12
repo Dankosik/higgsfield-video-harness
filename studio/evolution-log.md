@@ -1,7 +1,7 @@
 # Studio Evolution Log (Self-Improvement Memory)
 
-Meta-memory (SIM) tracking *why* harness rules, validators, and skills were added or changed,
-what failure trace triggered them, and when to retire or revisit them as models improve.
+Historical decisions, the evidence behind them and when to revisit them.
+Current instructions live in [AGENTS.md](../AGENTS.md) and the owning skills.
 
 ### EV-01 (2026-11-20) — Interactive R0–R5 Dailies Loop & Mechanical Lock Guards
 - **Trigger trace:** One-shot autonomous generation hid taste misalignment until after credits were burned (`git:509f49e`, `git:92eb285`).

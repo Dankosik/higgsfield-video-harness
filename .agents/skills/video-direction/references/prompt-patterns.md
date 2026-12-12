@@ -2,7 +2,8 @@
 
 ## Positive Observable Proxies and `taste-log.md` Translation
 
-Modern DiT video models cannot render internal emotions or abstract adjectives directly, and inline negations (`no shaking`, `not glossy`, `no blur`) prime the forbidden concept in cross-attention. Translate every `taste-log.md` directive and story beat into concrete lighting, material, posture, or camera reality:
+These are examples to adapt to a specific shot. Describe the visible
+result of a taste note in terms of light, surface, posture or movement.
 
 | Input (`taste-log.md` or raw idea) | Positive observable prompt translation |
 | --- | --- |
@@ -51,6 +52,15 @@ Shot on 35mm daylight-balanced 250-speed negative film, fine grain, natural dept
   FOCUS: locked on <exact sharp plane>, aperture wide open; <foreground/background falloff>.
   Shot on 35mm daylight-balanced 250-speed negative film, fine grain; tech tail palette: <same 50%/30%/20% split>. No text, no watermark.
   ```
+
+## Body-led shots
+
+When the action carries the beat, a floor-level view of footsteps, a hand
+insert or a following shot from behind can show weight without a face.
+Frame the crop in the still. Wardrobe and props identify the performer.
+A heel strike, flexing knee or bag pulling on a sleeve makes motion legible.
+A silent take can work without a face reference or lip sync. A reaction
+close-up can follow when the viewer needs to understand the decision.
 
 ## Video Prompt Blueprints
 

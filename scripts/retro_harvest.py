@@ -378,7 +378,7 @@ def render_markdown(report: dict[str, Any]) -> str:
                 f"`{item['verdict']}` / `{item['defect_class']}` — {item['summary']}"
             )
 
-    lines.extend(["", "## 3. Prompt & Version Churn (Inspect Diffs in Reflector)"])
+    lines.extend(["", "## 3. Prompt & Version Churn"])
     if not churn["multi_version_prompts"] and not churn["shotlist_bumped_versions"]:
         lines.append("- _No multi-version prompt churn detected._")
     else:

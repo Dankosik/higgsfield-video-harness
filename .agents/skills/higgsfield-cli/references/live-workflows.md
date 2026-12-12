@@ -179,7 +179,11 @@ for live flags and schemas.
      of `--outfit_preset_ids` or `--user_outfit_ids`; `nano_banana_2_skin_enhancer`
      requires `--image_references` and `--preset_id`.
 
-## Minimal Guarded Recipes
+## Guarded command examples
+
+These illustrate syntax. Model IDs, round caps, versions and paths are
+examples. [Campaign authorization and preflight](../SKILL.md#campaign-execution)
+apply before any paid run. Private uploads need separate approval.
 
 ### Discovery & Tracked Uploads (`0 cr.`)
 
